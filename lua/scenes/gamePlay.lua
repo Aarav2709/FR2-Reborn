@@ -4,6 +4,7 @@ local screen = require("lua.modules.screen")
 local offlineLeague = require("lua.modules.offlineLeague")
 local scene = composer.newScene()
 local powerUpButton, powerUpButtonFX, jumpButton, homeButton, shineEffect, jumpButtonGroup, powerUpButtonGroup, UIgroup, cameraGroup, cameraGroupForeground, countdownField, countdownImg, positionNumber, positionTexts, lagIndicator, jumpButtonImage, powerupButtonImage, selfHuntersMark, selfArrowImage, clean, cleanEnter, layoutHud
+local swapHudButtons = false
 local cameraAnchorX, cameraAnchorY
 local teamScoreGroup, teamScoreOwn, teamScoreRival
 local teamRace = require("lua.modules.teamRace")
@@ -149,6 +150,18 @@ function scene:create(event)
   UIgroup:insert(lagIndicator)
   lagIndicator.alpha = 0
 
+  -- "swap buttons" setting: jump on the left, powerup on the right (the other game's
+  -- layout). off keeps the original: powerup left, jump right.
+  swapHudButtons = composer.database.getValue("swapHudButtons") == "1"
+  local function placeBottomCorner(object, onRight)
+    if onRight then
+      object.x = screen.right - object.width * 0.5
+    else
+      object.x = screen.left + object.width * 0.5
+    end
+    object.y = screen.bottom - object.height * 0.5
+  end
+
   function layoutHud()
     screen.update()
     countdownField.x = screen.centerX
@@ -167,14 +180,10 @@ function scene:create(event)
       teamScoreGroup.x = screen.centerX
       teamScoreGroup.y = positionNumber.y + 28 * hud
     end
-    jumpButton.x = screen.right - jumpButton.width * 0.5
-    jumpButton.y = screen.bottom - jumpButton.height * 0.5
-    jumpButtonImage.x = screen.right - jumpButtonImage.width * 0.5
-    jumpButtonImage.y = screen.bottom - jumpButtonImage.height * 0.5
-    powerUpButton.x = screen.left + powerUpButton.width * 0.5
-    powerUpButton.y = screen.bottom - powerUpButton.height * 0.5
-    powerupButtonImage.x = screen.left + powerupButtonImage.width * 0.5
-    powerupButtonImage.y = screen.bottom - powerupButtonImage.height * 0.5
+    placeBottomCorner(jumpButton, not swapHudButtons)
+    placeBottomCorner(jumpButtonImage, not swapHudButtons)
+    placeBottomCorner(powerUpButton, swapHudButtons)
+    placeBottomCorner(powerupButtonImage, swapHudButtons)
     powerUpButtonFX.x = powerupButtonImage.x - 5 * hud * puScale
     powerUpButtonFX.y = powerupButtonImage.y + 3 * hud * puScale
     shineEffect.x = powerUpButtonFX.x
@@ -251,10 +260,20 @@ function scene:show(event)
   local HEAD_HALF_WIDTH, BAR_MARGIN = 20, 6
   local bottomBarStartX, bottomBarLength2
   local function computeBottomBar()
-    local startX = powerupButtonImage.x + powerupButtonImage.width * 0.5 + (HEAD_HALF_WIDTH + BAR_MARGIN) * hudScale
-    local endX = jumpButtonImage.x - jumpButtonImage.width * 0.5 - (HEAD_HALF_WIDTH + BAR_MARGIN) * hudScale
+    -- the bar runs between whichever buttons sit bottom-left and bottom-right
+    local leftImage, rightImage = powerupButtonImage, jumpButtonImage
+    if swapHudButtons then
+      leftImage, rightImage = jumpButtonImage, powerupButtonImage
+    end
+    local startX = leftImage.x + leftImage.width * 0.5 + (HEAD_HALF_WIDTH + BAR_MARGIN) * hudScale
+    local endX = rightImage.x - rightImage.width * 0.5 - (HEAD_HALF_WIDTH + BAR_MARGIN) * hudScale
     if pcHud then
-      endX = screen.safeRight - (HEAD_HALF_WIDTH + BAR_MARGIN * 2) * hudScale
+      -- the jump button is hidden on pc, so that side of the bar runs to the edge
+      if swapHudButtons then
+        startX = screen.safeLeft + (HEAD_HALF_WIDTH + BAR_MARGIN * 2) * hudScale
+      else
+        endX = screen.safeRight - (HEAD_HALF_WIDTH + BAR_MARGIN * 2) * hudScale
+      end
     end
     bottomBarStartX = math.min(startX, endX)
     bottomBarLength2 = math.max(1, math.abs(endX - startX))
@@ -612,6 +631,15 @@ function scene:show(event)
           composer.onboarding.ingameUpdate()
         end
         if playerList then
+          -- speed is updated every frame. it used to run on the 100ms updatePlayers tick,
+          -- so above top speed (speed pads, downhills) the slowdown came in ~27% chunks
+          -- ten times a second: the "bump". accelerate() scales by the real time between
+          -- calls, so speeds and slowdown rates are unchanged, just smooth.
+          for i = 1, #playerList do
+            if (playerInScreen(i) or composer.data.gameInfo.gameType == 0) and not mapInterface.isInGoal(playerList[i].x) then
+              playerList[i].accelerate()
+            end
+          end
           for i = 1, #playerList do
             if playerInScreen(i) then
               playerList[i].interpolation()
@@ -863,9 +891,8 @@ function scene:show(event)
                 antiStuckTimer = nil
               end
             end
-          else
-            playerList[i].accelerate()
           end
+          -- accelerate() runs every frame from gameController, not on this 100ms tick
         else
           playerList[i].pauseSprite()
         end

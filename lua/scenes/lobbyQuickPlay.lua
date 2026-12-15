@@ -373,7 +373,8 @@ function scene:create(event)
     end
     countdownText.text = composer.localized.get("GameStarting") .. countdownLeft
     fitWidth(countdownText, 200)
-    composer.audio.play("countdown")
+    -- no beep here: sfx_countdown is the race's 3-2-1 sound and felt out of place
+    -- while players are still voting on the stage.
   end
 
   local function startCountdown()

@@ -406,6 +406,7 @@ function scene:create(event)
       { "Play", btnPlayRelease },
       { "Shop", btnCustomizeRelease },
       { "Leagues", btnRankingRelease },
+      { "Hall of Fame", function() composer.showOverlay("lua.overlays.league", { isModal = true, params = { openHallOfFame = true } }) end },
       { "Clans", btnClanRelease },
       { "Daily Spin", btnEarnCoinsRelease },
       { "News", btnNewsfeedSubtleSettingsRelease },

@@ -212,6 +212,45 @@ function scene:create(event)
     composer.showOverlay("lua.overlays.editNotificationSettings", { isModal = true })
   end
 
+  local function refreshSettingsRows()
+    updateSettingsList()
+    settingsTable.refreshTable(settingsList, tablesGroup)
+  end
+
+  local function swapButtonsText()
+    if composer.database.getValue("swapHudButtons") == "1" then
+      return composer.localized.get("Jump: Left")
+    end
+    return composer.localized.get("Jump: Right")
+  end
+
+  local function onSwapButtonsClick()
+    local swapped = composer.database.getValue("swapHudButtons") == "1"
+    composer.database.setValue("swapHudButtons", swapped and "0" or "1")
+    refreshSettingsRows()
+  end
+
+  local function unlimitedText()
+    if composer.database.isUnlimitedCurrency() then
+      return composer.localized.get("Unlimited coins: On")
+    end
+    return composer.localized.get("Unlimited coins: Off")
+  end
+
+  local function onUnlimitedClick()
+    local enable = not composer.database.isUnlimitedCurrency()
+    composer.database.setUnlimitedCurrency(enable)
+    require("lua.modules.saveData").backup()
+    refreshSettingsRows()
+  end
+
+  local function gameplayRows()
+    return {
+      { swapButtons = true, text = swapButtonsText(), onClick = onSwapButtonsClick },
+      { unlimited = true, text = unlimitedText(), onClick = onUnlimitedClick }
+    }
+  end
+
   local function pcRows()
     local pcSettings = require("lua.modules.pcSettings")
     local function refresh()
@@ -265,6 +304,9 @@ function scene:create(event)
           text = composer.localized.get("Tutorial")
         }
       }
+      for i, row in ipairs(gameplayRows()) do
+        table.insert(settingsList, 2 + i, row)
+      end
       if require("lua.modules.pcMode").isPC then
         for i, row in ipairs(pcRows()) do
           table.insert(settingsList, 2 + i, row)
@@ -286,6 +328,9 @@ function scene:create(event)
         text = composer.localized.get("Connect")
       }
     }
+    for i, row in ipairs(gameplayRows()) do
+      table.insert(settingsList, 2 + i, row)
+    end
     if composer.data.playerInfo.email then
       settingsList[#settingsList + 1] = { email = true, onClick = onEmailClick, text = composer.localized.get("EditEmail") }
       settingsList[#settingsList + 1] = { password = true, onClick = onPasswordClick, text = composer.localized.get("EditPassword") }
@@ -348,7 +393,7 @@ function scene:create(event)
     creditsTableData[#creditsTableData + 1] = { creditInfo = name, size = size or itemFontSize, x = 4, detail = detail }
   end
 
-  addToCredits("FR2: Reborn", headerFontSize, "v1.1.2")
+  addToCredits("FR2: Reborn", headerFontSize, "v1.2.0")
   addToCredits("")
   addToCredits("Developers", headerFontSize)
   addToCredits("Aarav Gupta", itemFontSize, "Creator & Frontend")

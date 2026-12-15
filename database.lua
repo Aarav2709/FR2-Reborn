@@ -25,8 +25,16 @@ composer.databaseData = {
 local path = system.pathForFile("data.sqlite3", system.DocumentsDirectory)
 local db
 local M = {}
-local STARTING_COINS = 5000000
-local STARTING_GEMS = 10000
+-- new players earn their way up, like the original. the old 5,000,000 start made
+-- every price meaningless; anyone who wants that can turn on "Unlimited coins".
+local STARTING_COINS = 500
+local STARTING_GEMS = 10
+-- shown (and spendable) while unlimited coins & gems is on. the real balance is
+-- kept underneath and keeps earning, so turning it off again gives it back.
+local UNLIMITED_COINS = 9999999
+local UNLIMITED_GEMS = 999999
+M.STARTING_COINS = STARTING_COINS
+M.STARTING_GEMS = STARTING_GEMS
 
 local function setupTables()
     db = sqlite3.open(path)
@@ -706,6 +714,20 @@ end
 
 M.addItem = addItem
 
+local function isUnlimitedCurrency()
+    if composer.databaseData.unlimitedCurrency == nil then
+        composer.databaseData.unlimitedCurrency = M.getValue("unlimitedCurrency") == "1"
+    end
+    return composer.databaseData.unlimitedCurrency
+end
+
+M.isUnlimitedCurrency = isUnlimitedCurrency
+
+function M.setUnlimitedCurrency(enabled)
+    composer.databaseData.unlimitedCurrency = enabled and true or false
+    M.setValue("unlimitedCurrency", enabled and "1" or "0")
+end
+
 local function increaseMoney(money)
     loadEconomyFromDb()
     composer.databaseData.money = (composer.databaseData.money or 0) + money
@@ -715,6 +737,9 @@ end
 M.increaseMoney = increaseMoney
 
 local function decreaseMoney(money)
+    if isUnlimitedCurrency() then
+        return
+    end
     loadEconomyFromDb()
     composer.databaseData.money = (composer.databaseData.money or 0) - money
     saveEconomyToDb()
@@ -723,6 +748,11 @@ end
 M.decreaseMoney = decreaseMoney
 
 local function setMoney(money)
+    -- while unlimited is on, callers only ever see UNLIMITED_COINS, so anything they
+    -- write back is derived from it: keep the real balance untouched.
+    if isUnlimitedCurrency() then
+        return
+    end
     loadEconomyFromDb()
     composer.databaseData.money = money
     saveEconomyToDb()
@@ -731,6 +761,9 @@ end
 M.setMoney = setMoney
 
 local function getMoney()
+    if isUnlimitedCurrency() then
+        return UNLIMITED_COINS
+    end
     loadEconomyFromDb()
     return composer.databaseData.money or 0
 end
@@ -738,6 +771,9 @@ end
 M.getMoney = getMoney
 
 local function setGems(gems)
+    if isUnlimitedCurrency() then
+        return
+    end
     loadEconomyFromDb()
     composer.databaseData.gems = gems
     saveEconomyToDb()
@@ -746,6 +782,9 @@ end
 M.setGems = setGems
 
 local function getGems()
+    if isUnlimitedCurrency() then
+        return UNLIMITED_GEMS
+    end
     loadEconomyFromDb()
     return composer.databaseData.gems or 0
 end
@@ -761,6 +800,9 @@ end
 M.increaseGems = increaseGems
 
 local function decreaseGems(gems)
+    if isUnlimitedCurrency() then
+        return
+    end
     loadEconomyFromDb()
     composer.databaseData.gems = (composer.databaseData.gems or 0) - gems
     saveEconomyToDb()

@@ -112,6 +112,15 @@ function scene:create(event)
   backgroundCoins = display.newImageRect(uiGroup, "images/gui/market/currentCoins.png", 70, 81)
   backgroundCoins.anchorX = 0
   backgroundCoins.anchorY = 0
+  -- tap the coin/gem counter for free coins and gems
+  backgroundCoins:addEventListener("tap", function()
+    if composer.onboarding.isActive == true then
+      return true
+    end
+    composer.audio.play("button_press")
+    composer.showOverlay("lua.overlays.freeCurrency", { isModal = true })
+    return true
+  end)
   backgroundBottom = display.newImageRect(topGroup, "images/gui/market/categoryCover.png", 119, 80)
   backgroundBottom.anchorX = 0
   backgroundBottom.anchorY = 1

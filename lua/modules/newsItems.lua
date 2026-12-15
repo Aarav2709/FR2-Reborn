@@ -1,6 +1,20 @@
 -- news shown in the main menu's news feed, newest first
 return {
   {
+    id = 5,
+    tag = "Version 1.2.0: 15th of December, 2026",
+    title = "FR2: Reborn 1.2.0 is out!",
+    text = "Hey everyone, Aarav here, with a bunch of things you asked for.\n\n"
+      .. "Changelog:\n\n"
+      .. "Added free coin and gem packs: tap the coin counter in the shop.\n"
+      .. "Added the Hall of Fame for overall score and races won (in Leagues).\n"
+      .. "Tap your racer in Leagues to show off your gun, balloon, magnet, speed or rocket.\n"
+      .. "Added an option to swap the jump and powerup buttons.\n"
+      .. "Coins are earned again: new players no longer start with 5,000,000. Turn on Unlimited coins in settings if you want it back.\n"
+      .. "Removed the countdown sound from the stage selection.\n\n"
+      .. "Thanks for playing!"
+  },
+  {
     id = 4,
     tag = "Version 1.1.2: 19th of October, 2026",
     title = "FR2: Reborn 1.1.2 is out!",

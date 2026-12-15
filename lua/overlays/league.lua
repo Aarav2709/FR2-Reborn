@@ -3,6 +3,7 @@ local widget = require("widget")
 local screen = require("lua.modules.screen")
 local league = require("lua.modules.offlineLeague")
 local racerProfiles = require("lua.modules.racerProfiles")
+local hallOfFame = require("lua.modules.hallOfFame")
 local scene = composer.newScene()
 local clean, cleanEnter
 
@@ -262,6 +263,55 @@ function scene:create(event)
   prizesView:setScrollHeight(prizeY * s)
   prizesView:scrollToPosition({ y = -math.max(0, math.min(prizeY - LIST_H, ownPrizeY)) * s, time = 0 })
 
+  -- hall of fame boards (overall score, races won), built the same way as the league list
+  local function buildFameView(kind)
+    local view, content = newScrollView()
+    view.isVisible = false
+    local rows = hallOfFame.board(kind)
+    local fameY = 0
+    local ownY = 0
+    local heading = newText({
+      string = composer.localized.get(kind == hallOfFame.RACES and "Most races won" or "Highest overall score"),
+      size = 13, color = BROWN })
+    heading.x, heading.y = LIST_W * 0.5, fameY + ROW_H * 0.5
+    content:insert(heading)
+    fameY = fameY + ROW_H
+    for _, entry in ipairs(rows) do
+      if entry.isPlayer then
+        local highlight = display.newImageRect(content, "images/gui/ranking/cell.png", LIST_W, ROW_H)
+        highlight.anchorX, highlight.anchorY = 0, 0
+        highlight.x, highlight.y = 0, fameY
+        ownY = fameY
+      end
+      local hitArea = display.newRect(content, LIST_W * 0.5, fameY + ROW_H * 0.5, LIST_W, ROW_H)
+      hitArea.isVisible = false
+      hitArea.isHitTestable = true
+      hitArea:addEventListener("tap", function()
+        if showProfile then
+          showProfile(entry)
+        end
+        return true
+      end)
+      local color = entry.isPlayer and OWN_ROW_COLOR or BLACK
+      local value = newText({ string = racerProfiles.formatCount(entry.value), size = 16, color = color, ax = 1 })
+      value.x, value.y = 190, fameY + ROW_H * 0.5
+      content:insert(value)
+      local rankText = entry.rank > hallOfFame.SIZE and (hallOfFame.SIZE .. "+") or tostring(entry.rank)
+      local name = newText({ string = rankText .. ". " .. tostring(entry.username), size = 16, color = color, ax = 0 })
+      fitWidth(name, 165 - value.width * value.xScale)
+      name.x, name.y = 15, fameY + ROW_H * 0.5
+      content:insert(name)
+      fameY = fameY + ROW_H
+    end
+    view:setScrollHeight(fameY * s)
+    view:scrollToPosition({ y = -math.max(0, math.min(fameY - LIST_H, ownY - LIST_H * 0.5 + ROW_H * 0.5)) * s, time = 0 })
+    return view
+  end
+  local fameViews = {
+    [hallOfFame.SCORE] = buildFameView(hallOfFame.SCORE),
+    [hallOfFame.RACES] = buildFameView(hallOfFame.RACES)
+  }
+
   local front = newDesignGroup()
   local frame = display.newImageRect(front, "images/gui/ranking/mainOverlay.png", 409.5, 320)
   frame.anchorY = 0
@@ -289,6 +339,7 @@ function scene:create(event)
   else
     placeText.text = composer.localized.get("Not placed")
   end
+  fitWidth(placeText, 52)
 
   local timeText = newText({ string = "", size = 12, color = WHITE })
   timeText.x, timeText.y = 310, 312.5
@@ -312,7 +363,60 @@ function scene:create(event)
   local playerInfo = composer.database.getPlayerInformation() or {}
   local shownRacer
 
+  -- powerup showcase on the player's own profile: tap your racer to show a powerup
+  -- (with your equipped powerup skin). the pick is remembered.
+  local SHOWCASE = {
+    { id = "none", label = "No powerup" },
+    { id = "gun", label = "Gun", use = "mark_active", replay = 2600 },
+    { id = "balloon", label = "Balloon", buff = "sacrifice_start", loop = true },
+    { id = "magnet", label = "Magnet", use = "magnet_start", replay = 2600 },
+    { id = "speed", label = "Speed", buff = "speed_start" },
+    { id = "rocket", label = "Rocket", buff = "rocket_start" }
+  }
+  local showcaseIndex = 1
+  do
+    local saved = composer.database.getValue("leagueShowcase")
+    for i, entry in ipairs(SHOWCASE) do
+      if entry.id == saved then
+        showcaseIndex = i
+      end
+    end
+  end
+  local showcaseTimer
+
+  local function stopShowcase()
+    if showcaseTimer then
+      timer.cancel(showcaseTimer)
+      showcaseTimer = nil
+    end
+  end
+
+  -- index defaults to the player's own pick; bots pass a random one
+  local function applyShowcase(index)
+    stopShowcase()
+    if not (monster and monster.cleanAnimationImages) then
+      return
+    end
+    local entry = SHOWCASE[index or showcaseIndex]
+    pcall(monster.cleanAnimationImages)
+    if entry.buff then
+      pcall(monster.playBuffAnimation, entry.buff, entry.loop == true)
+    elseif entry.use then
+      local shownMonster = monster
+      local function playUse()
+        if monster ~= shownMonster or not monster then
+          stopShowcase()
+          return
+        end
+        pcall(monster.playUseAnimation, entry.use)
+      end
+      playUse()
+      showcaseTimer = timer.performWithDelay(entry.replay or 2600, playUse, 0)
+    end
+  end
+
   local function cleanMonster()
+    stopShowcase()
     if monster and monster.clean then
       monster.clean()
     end
@@ -349,13 +453,43 @@ function scene:create(event)
       stats = racerProfiles.racerStats(racerName, entry.rating, tier)
     end
     if avatar then
-      monster = monsterLoader.new(avatar, false, nil,
+      local powerupSkins = isPlayer and composer.database.getPowerupSkin and composer.database.getPowerupSkin() or nil
+      monster = monsterLoader.new(avatar, false, powerupSkins,
         isPlayer and composer.database.getBackwear and composer.database.getBackwear() or 0)
       if monster and monster.getGroup then
         local monsterGroup = monster.getGroup()
         monsterGroup.xScale, monsterGroup.yScale = 0.45, 0.45
         monsterGroup.x, monsterGroup.y = 128, 194
         profileBack:insert(monsterGroup)
+      end
+      if not isPlayer then
+        -- bots show off a random powerup (never "none") each time their profile opens
+        applyShowcase(math.random(2, #SHOWCASE))
+      end
+      if isPlayer then
+        applyShowcase()
+        local hitArea = display.newRect(profileFront, 128, 150, 100, 110)
+        hitArea.isVisible = false
+        hitArea.isHitTestable = true
+        local showcaseLabel
+        hitArea:addEventListener("tap", function()
+          showcaseIndex = showcaseIndex % #SHOWCASE + 1
+          composer.database.setValue("leagueShowcase", SHOWCASE[showcaseIndex].id)
+          composer.audio.play("button_press")
+          applyShowcase()
+          if showcaseLabel then
+            transition.cancel(showcaseLabel)
+            display.remove(showcaseLabel)
+          end
+          showcaseLabel = newText({ string = composer.localized.get(SHOWCASE[showcaseIndex].label), size = 12, color = WHITE })
+          showcaseLabel.x, showcaseLabel.y = 131, 92
+          profileFront:insert(showcaseLabel)
+          local label = showcaseLabel
+          transition.to(label, { time = 400, delay = 1100, alpha = 0, onComplete = function()
+            display.remove(label)
+          end })
+          return true
+        end)
       end
     end
 
@@ -420,18 +554,58 @@ function scene:create(event)
     listView.isVisible = false
   end
 
-  local prizesButton
-  local showingPrizes = false
-  local function togglePrizes()
-    showingPrizes = not showingPrizes
-    prizesView.isVisible = showingPrizes
-    listView.isVisible = not showingPrizes and state.placed
-    if intro then
-      intro.isVisible = not showingPrizes
+  local prizesButton, fameButton
+  -- "league", "prizes", or a hall of fame board (hallOfFame.SCORE / hallOfFame.RACES)
+  local mode = "league"
+  local leagueTitle = title.text
+  local function setMode(newMode)
+    mode = newMode
+    local inFame = fameViews[mode] ~= nil
+    prizesView.isVisible = mode == "prizes"
+    listView.isVisible = mode == "league" and state.placed
+    for kind, view in pairs(fameViews) do
+      view.isVisible = kind == mode
     end
-    local label = showingPrizes and composer.localized.get("League") or composer.localized.get("Prizes")
+    if intro then
+      intro.isVisible = mode == "league"
+    end
+    badge.isVisible = not inFame
+    title.text = inFame and composer.localized.get("Hall of Fame") or leagueTitle
+    local _, rank = hallOfFame.board(inFame and mode or hallOfFame.SCORE)
+    if inFame then
+      placeText.text = composer.localized.get("Rank") .. " " ..
+        (rank > hallOfFame.SIZE and (hallOfFame.SIZE .. "+") or tostring(rank))
+    elseif state.placed then
+      placeText.text = composer.localized.get("Place") .. " " .. place
+    else
+      placeText.text = composer.localized.get("Not placed")
+    end
+    -- keep it clear of the fame button
+    placeText.xScale, placeText.yScale = 1 / s, 1 / s
+    fitWidth(placeText, 52)
     if prizesButton then
-      prizesButton.changeText(label)
+      prizesButton.changeText(mode == "league" and composer.localized.get("Prizes") or composer.localized.get("League"))
+    end
+    if fameButton then
+      local fameLabel = composer.localized.get("Fame")
+      if mode == hallOfFame.SCORE then
+        fameLabel = composer.localized.get("Races")
+      elseif mode == hallOfFame.RACES then
+        fameLabel = composer.localized.get("Score")
+      end
+      fameButton.changeText(fameLabel)
+    end
+  end
+
+  local function togglePrizes()
+    setMode(mode == "league" and "prizes" or "league")
+  end
+
+  local function toggleFame()
+    if mode == hallOfFame.SCORE then
+      setMode(hallOfFame.RACES)
+    else
+      setMode(hallOfFame.SCORE)
     end
   end
 
@@ -447,6 +621,19 @@ function scene:create(event)
   sharpenLabel(prizesButton)
   front:insert(prizesButton)
   buttons[#buttons + 1] = prizesButton
+
+  fameButton = composer.newButton({
+    image = "images/gui/ranking/button.png",
+    width = 60,
+    height = 35,
+    x = 322,
+    y = 64,
+    text = { string = composer.localized.get("Fame"), size = 14 },
+    onRelease = toggleFame
+  })
+  sharpenLabel(fameButton)
+  front:insert(fameButton)
+  buttons[#buttons + 1] = fameButton
 
   local closeButton = composer.newButton({
     image = "images/gui/common/buttonClosePopupRed.png",
@@ -468,6 +655,8 @@ function scene:create(event)
   dim:addEventListener("touch", swallowTouch)
   if params.openPrizes then
     togglePrizes()
+  elseif params.openHallOfFame then
+    setMode(hallOfFame.SCORE)
   end
   composer.audio.play("dropdown_menu")
 

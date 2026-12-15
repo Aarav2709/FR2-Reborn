@@ -492,36 +492,6 @@ function scene:create(event)
     front:insert(hint)
   end
 
-  local function noticeText(notice)
-    local lines = {}
-    if notice.kind == "week" then
-      local line = composer.localized.get("Your clan finished") .. " " .. ordinal(notice.place) .. " (" .. notice.points .. " "
-        .. composer.localized.get("pts") .. ")"
-      if notice.tier > notice.oldTier then
-        line = line .. " " .. composer.localized.get("and moved up to") .. " " .. composer.localized.get(clans.tierName(notice.tier))
-      elseif notice.tier < notice.oldTier then
-        line = line .. " " .. composer.localized.get("and dropped to") .. " " .. composer.localized.get(clans.tierName(notice.tier))
-      end
-      lines[#lines + 1] = line .. "."
-      if notice.chest then
-        lines[#lines + 1] = composer.localized.get("Clan chest") .. ": +" .. amountText(notice.chest.coins, "coin", "coins")
-          .. ", +" .. amountText(notice.chest.gems, "gem", "gems") .. "."
-      end
-      if notice.items then
-        lines[#lines + 1] = composer.localized.get("Clan reward") .. ": " .. table.concat(notice.items, ", ") .. "!"
-      end
-    end
-    if notice.kind == "members" then
-      if #notice.joined > 0 then
-        lines[#lines + 1] = composer.localized.get("Joined the clan") .. ": " .. table.concat(notice.joined, ", ")
-      end
-      if #notice.left > 0 then
-        lines[#lines + 1] = composer.localized.get("Left the clan") .. ": " .. table.concat(notice.left, ", ")
-      end
-    end
-    return table.concat(lines, "\n")
-  end
-
   function build()
     cleanContent()
     content = display.newGroup()
@@ -535,14 +505,9 @@ function scene:create(event)
   end
 
   build()
-  local notices = clans.takeNotices()
-  if #notices > 0 then
-    local texts = {}
-    for _, notice in ipairs(notices) do
-      texts[#texts + 1] = noticeText(notice)
-    end
-    native.showAlert(composer.localized.get("Clan news"), table.concat(texts, "\n\n"), { composer.localized.get("Ok") })
-  end
+  -- no "Clan news" popup on open: it just got in the way. rewards are already paid
+  -- when the week settles, so only clear the queued notices.
+  clans.takeNotices()
   composer.audio.play("dropdown_menu")
 
   function clean()

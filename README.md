@@ -2,6 +2,17 @@
 
 FR2 Reborn is a fan made revival of Fun Run 2 for mobile and PC. The game runs offline and saves progress on the device. Friends on the same network can race each other over LAN.
 
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/main_menu.png" alt="Main menu" width="100%"></td>
+    <td width="50%"><img src="screenshots/shop.png" alt="Shop" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/map_selection.png" alt="Map selection" width="100%"></td>
+    <td width="50%"><img src="screenshots/in_game.png" alt="In game" width="100%"></td>
+  </tr>
+</table>
+
 ## Features
 
 * Quick Play races against bots, with map voting, coins, gems and league rating

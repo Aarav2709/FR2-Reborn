@@ -393,7 +393,7 @@ function scene:create(event)
     creditsTableData[#creditsTableData + 1] = { creditInfo = name, size = size or itemFontSize, x = 4, detail = detail }
   end
 
-  addToCredits("FR2: Reborn", headerFontSize, "v1.2.0")
+  addToCredits("Fun Run 2 Reborn", headerFontSize, "v1.3.0")
   addToCredits("")
   addToCredits("Developers", headerFontSize)
   addToCredits("Aarav Gupta", itemFontSize, "Creator & Frontend")

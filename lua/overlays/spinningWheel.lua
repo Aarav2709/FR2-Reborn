@@ -84,8 +84,12 @@ function scene:create(event)
   local moneyLabel = newText({ string = moneyValue, size = 14, x = backgroundCoins.x + 24, y = top + 69, ax = 0, color = { 1, 1, 1 } })
   designGroup:insert(moneyLabel)
 
+  -- offline a spin is either the free daily one or a daily challenge's reward
+  local challengeSpin = offline and activeTable == 1 and challengeId ~= nil
   local function haveSpins()
-    if offline then
+    if challengeSpin then
+      return require("lua.modules.dailyChallenges").canClaim(challengeId)
+    elseif offline then
       return dailySpin.hasFreeSpin()
     elseif activeTable and challengeId then
       return true
@@ -106,7 +110,8 @@ function scene:create(event)
       windowInfo.y = top + 50
       timeInfo.text = ""
     else
-      windowInfo.text = "Wait " .. dailySpin.timeUntilFreeSpinText()
+      windowInfo.text = challengeSpin and composer.localized.get("Claimed")
+        or ("Wait " .. dailySpin.timeUntilFreeSpinText())
       windowInfo.y = top + 50
       timeInfo.text = ""
     end
@@ -334,7 +339,17 @@ function scene:create(event)
   local function sendMessagesToServer()
     if offline then
       local reward, value = dailySpin.rollPrize(rewards)
-      dailySpin.useFreeSpin()
+      if challengeSpin then
+        local daily = require("lua.modules.dailyChallenges")
+        local _, coins = daily.claim(challengeId)
+        if coins and coins > 0 then
+          composer.database.increaseMoney(coins)
+        end
+        composer.data.dailyToClaim = daily.claimableCount()
+      else
+        dailySpin.useFreeSpin()
+      end
+      require("lua.modules.achievements").add("spins")
       serverTimeoutTimer = timer.performWithDelay(400, function()
         serverTimeoutTimer = nil
         if startedClean then

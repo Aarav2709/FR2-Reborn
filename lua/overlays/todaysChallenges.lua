@@ -17,8 +17,8 @@ function scene:create(event)
   alphaBackground.anchorX = 0
   alphaBackground.anchorY = 0
   alphaBackground:setFillColor(0, 0, 0, 0.5882352941176471)
-  alphaBackground.x = 0
-  alphaBackground.y = 0
+  alphaBackground.x = display.screenOriginX
+  alphaBackground.y = display.screenOriginY
   local tableBackground = display.newImageRect("images/gui/mainMenu/windowDailyChallenges.png", 300, 291)
   tableBackground.anchorX = 0.5
   tableBackground.anchorY = 0
@@ -27,7 +27,7 @@ function scene:create(event)
   local infoText = composer.newText({
     string = composer.localized.get("TodaysChallenges"),
     size = 20,
-    x = display.contentWidth * 0.5,
+    x = 240,
     y = 22,
     color = {
       1,
@@ -74,7 +74,6 @@ function scene:create(event)
     composer.playerInfo.awardsTable = 1
     sortTable(dailyTable)
     challangesTable.createTable(dailyTable, dropdownGroup)
-    challangesTable.getTable():setIsLocked(true)
     infoText.text = composer.localized.get("TodaysChallenges")
     dropdownGroup:insert(closeOverlayButton)
   end
@@ -105,11 +104,12 @@ function scene:create(event)
 
   local function refreshTable()
     challangesTable.refreshTable()
-    group:insert(closeOverlayButton)
+    dropdownGroup:insert(closeOverlayButton)
   end
 
-  local function tableCallback(clamied, progression, challengeId, stage, isSpinReward)
-    if progression == 1 and clamied == 0 and isSpinReward then
+  -- the fifth value is the challenge itself; only spin rewards can be claimed here
+  local function tableCallback(clamied, progression, challengeId, stage, challenge)
+    if progression == 1 and clamied == 0 and type(challenge) == "table" and challenge.spinReward then
       local options = {
         isModal = true,
         params = {tableActive = activeTableInt, challengeId = challengeId}
@@ -206,8 +206,14 @@ function scene:create(event)
   createDailyChallengeTable(composer.todayChallenges.data, composer.todayChallenges.time)
   setActiveTable()
   composer.comm.setCallback(tcpCallback)
-  dropdownGroup.xScale = display.contentWidth / 480
-  dropdownGroup.yScale = display.contentHeight / 320
+  -- laid out on a 480x320 design, scaled evenly to fit (the bounce moves the
+  -- window inside the fitted group)
+  local box = require("lua.modules.screen").designBox(480, 320)
+  local fitGroup = display.newGroup()
+  fitGroup.xScale, fitGroup.yScale = box.scale, box.scale
+  fitGroup.x, fitGroup.y = box.left, box.top
+  group:insert(fitGroup)
+  fitGroup:insert(dropdownGroup)
   composer.bouncer.down(dropdownGroup)
 end
 

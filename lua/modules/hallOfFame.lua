@@ -14,6 +14,11 @@ local LEGEND_SEED = 1988
 local TOP_SCORE, SCORE_FALLOFF = 26000, 0.958
 local TOP_WINS, WINS_FALLOFF = 14000, 0.952
 
+-- below the named legends the rest of the playerbase is modelled as a smooth power
+-- law: the 50th legend's value sits at rank SIZE and a value of 1 sits at the last
+-- active player. players at 0 are tied just after them.
+local ACTIVE_PLAYERS = { score = 1250000, wins = 1600000 }
+
 local legends
 
 local function buildLegends()
@@ -48,6 +53,30 @@ function M.playerValues()
   return { score = league.getRating(), wins = stats.wins or 0 }
 end
 
+local function simulatedRank(value, floorValue, field)
+  local active = ACTIVE_PLAYERS[field]
+  if value <= 0 then
+    return active + 1
+  end
+  if value >= floorValue then
+    return M.SIZE + 1
+  end
+  -- rank = SIZE * (floorValue / value) ^ k, with k chosen so value 1 maps to active
+  local k = math.log(active / M.SIZE) / math.log(floorValue)
+  local rank = math.floor(M.SIZE * (floorValue / value) ^ k + 0.5)
+  return math.max(M.SIZE + 1, math.min(active, rank))
+end
+
+function M.formatRank(rank)
+  local text = tostring(math.floor(rank))
+  local formatted
+  repeat
+    formatted = text
+    text = text:gsub("^(%d+)(%d%d%d)", "%1,%2")
+  until text == formatted
+  return text
+end
+
 -- returns rows sorted for that board: { rank, username, value, isPlayer }, the top
 -- M.SIZE plus, when the player is lower down, the player's own row at the end.
 function M.board(kind)
@@ -77,6 +106,11 @@ function M.board(kind)
   table.insert(rows, rank, playerRow)
   for i, row in ipairs(rows) do
     row.rank = i
+  end
+  if rank > M.SIZE then
+    -- below the legends: place the player in the simulated playerbase
+    rank = simulatedRank(playerRow.value, rows[M.SIZE].value, field)
+    playerRow.rank = rank
   end
   local shown = {}
   for i = 1, math.min(M.SIZE, #rows) do

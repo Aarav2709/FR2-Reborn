@@ -487,6 +487,24 @@ local function tcpReceiveFunction(data)
     if C.callback then
       C.callback(data)
     end
+    if data.b then
+      -- a gift from the challenge day (offline): the item is already added
+      local item = composer.storeConfig.getItem(data.b)
+      local category = composer.storeConfig.getItemCategory(data.b)
+      if item and category then
+        item.imagePath = "images/gui/market/items/" .. category .. "/" .. data.b .. ".png"
+        composer.showOverlay("lua.overlays.marketFree", {
+          isModal = true,
+          params = {
+            item = item,
+            freeItem = true,
+            onCloseFunction = function()
+              composer.showOverlay("lua.overlays.achievementsScene", { isModal = true, params = { activeTable = 1 } })
+            end
+          }
+        })
+      end
+    end
   elseif data.m == tcpFormat.getEarnCoins() then
     if data.a and C.callback then
       C.callback(data)
@@ -620,7 +638,21 @@ function C.changeSkin(avatar, skin)
   tcpSocial.sendPacket(data)
 end
 
+-- offline there is no server: achievements are answered by the local module and
+-- the reply goes through tcpReceiveFunction like a server reply would.
+local function answerLocally(makeReply)
+  timer.performWithDelay(1, function()
+    tcpReceiveFunction(makeReply())
+  end)
+end
+
 function C.claimAchievement(id)
+  if composer.config.offlineMode then
+    answerLocally(function()
+      return require("lua.modules.achievements").claimMessage(id)
+    end)
+    return
+  end
   local data = {}
   data.m = tcpFormat.claimAchievement()
   data.a = id
@@ -628,13 +660,40 @@ function C.claimAchievement(id)
 end
 
 function C.claimDailyChallenge(id)
+  if composer.config.offlineMode then
+    answerLocally(function()
+      local daily = require("lua.modules.dailyChallenges")
+      local ok, coins, item = daily.claim(id)
+      if ok then
+        return { m = tcpFormat.claimDailyChallenge(), i = id, s = coins and coins > 0 and coins or nil, b = item }
+      end
+      return { m = tcpFormat.claimDailyChallenge(), r = 45 }
+    end)
+    return
+  end
   local data = {}
   data.m = tcpFormat.claimDailyChallenge()
   data.a = id
   tcpSocial.sendPacket(data)
 end
 
+-- offline earn coins: each link pays once, remembered in the save
+local EARN_COINS_KEY = "earnCoinsClaimed"
+
 function C.claimEarnCoins(id)
+  if composer.config.offlineMode then
+    answerLocally(function()
+      local claimed = composer.database.getTable(EARN_COINS_KEY) or {}
+      local entry = (composer.awards.getConfig().earnCoins or {})[tostring(id)]
+      if not entry or entry.hidden or not entry.link or claimed[tostring(id)] then
+        return { m = tcpFormat.claimEarnCoins(), r = 44 }
+      end
+      claimed[tostring(id)] = true
+      composer.database.setTable(EARN_COINS_KEY, claimed)
+      return { m = tcpFormat.claimEarnCoins(), i = tonumber(id), s = entry.softCurrencyReward }
+    end)
+    return
+  end
   local data = {}
   data.m = tcpFormat.claimEarnCoins()
   data.a = id
@@ -642,18 +701,40 @@ function C.claimEarnCoins(id)
 end
 
 function C.getAchievementList()
+  if composer.config.offlineMode then
+    answerLocally(function()
+      return require("lua.modules.achievements").listMessage()
+    end)
+    return
+  end
   local data = {}
   data.m = tcpFormat.getAchievementList()
   tcpSocial.sendPacket(data)
 end
 
 function C.getDailyChallenge()
+  if composer.config.offlineMode then
+    answerLocally(function()
+      return require("lua.modules.dailyChallenges").listMessage()
+    end)
+    return
+  end
   local data = {}
   data.m = tcpFormat.getDailyChallenge()
   tcpSocial.sendPacket(data)
 end
 
 function C.getEarnCoins()
+  if composer.config.offlineMode then
+    answerLocally(function()
+      local list = {}
+      for key in pairs(composer.database.getTable(EARN_COINS_KEY) or {}) do
+        list[#list + 1] = tonumber(key)
+      end
+      return { m = tcpFormat.getEarnCoins(), a = list }
+    end)
+    return
+  end
   local data = {}
   data.m = tcpFormat.getEarnCoins()
   tcpSocial.sendPacket(data)

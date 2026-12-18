@@ -171,98 +171,6 @@ function scene:create(event)
   local scrollTo = math.max(0, math.min(y - LIST_H, ownRowY - LIST_H * 0.5 + ROW_H * 0.5))
   listView:scrollToPosition({ y = -scrollTo * s, time = 0 })
 
-  local function itemIconPath(itemId)
-    local category = composer.storeConfig.getItemCategory(itemId)
-    if not category and tonumber(itemId) and tonumber(itemId) >= 5000 then
-      category = "skins"
-    end
-    local path = category and ("images/gui/market/items/" .. category .. "/" .. itemId .. ".png")
-    if path and system.pathForFile(path, system.ResourceDirectory) then
-      return path
-    end
-  end
-
-  local prizesView, prizesContent = newScrollView()
-  prizesView.isVisible = false
-  local prizeY = 4
-  local ownPrizeY = 0
-  local STRIP_Y = { 14.5, 33.3, 52, 70.5, 89.5 }
-  local ELITE_STRIP_Y = { 30, 64.5, 83, 102, 120.5 }
-  for prizeTier = league.ELITE, league.WOOD - 1 do
-    local isElite = prizeTier == league.ELITE
-    local height = isElite and 138 or 111
-    local panel = display.newGroup()
-    prizesContent:insert(panel)
-    panel.xScale, panel.yScale = 0.96, 0.96
-    panel.x, panel.y = LIST_W * 0.5 - 104 * 0.96, prizeY
-    local sign = display.newImageRect(panel, isElite and "images/gui/ranking/prizes2.png" or "images/gui/ranking/prizes1.png", 208, height)
-    sign.anchorX, sign.anchorY = 0, 0
-    local leagueName = newText({ string = composer.localized.get(league.leagueName(prizeTier)), size = 10, color = WHITE })
-    local columnX = isElite and 39 or 48
-    leagueName.x, leagueName.y = columnX, isElite and 22 or 17
-    fitWidth(leagueName, isElite and 72 or 82)
-    panel:insert(leagueName)
-    local badgeW = isElite and 46 or 50
-    local badge = display.newImageRect(panel, "images/gui/ranking/league/tierB_" .. prizeTier .. ".png", badgeW, badgeW * 0.98)
-    badge.x, badge.y = columnX, isElite and 72 or 64
-    for division = 1, 5 do
-      local prizes = league.prizes(prizeTier, division)
-      local bigBox = isElite and division == 1
-      local stripY = (isElite and ELITE_STRIP_Y or STRIP_Y)[division]
-      if bigBox then
-        stripY = 16
-      end
-      local stripLeft = (isElite and division > 1) and 74 or ((not isElite and division == 1) and 100 or 88)
-      if bigBox then
-        stripLeft = 94
-      end
-      local rowScale = 1
-      local plate = display.newImageRect(panel, "images/gui/ranking/league/" .. prizeTier .. division .. ".png", 21 * rowScale, 11.4 * rowScale)
-      plate.x, plate.y = stripLeft + 8, stripY
-      local x = 172
-      local items = {}
-      for _, prize in ipairs(prizes) do
-        if prize.type == "ITEM" then
-          items[#items + 1] = prize
-        end
-      end
-      for _, prize in ipairs(prizes) do
-        if prize.type ~= "ITEM" then
-          local isGems = prize.type == "HARD_CURRENCY"
-          local icon = display.newImageRect(panel, isGems and "images/gui/common/gem_small.png" or "images/gui/common/coin_small.png", 10 * rowScale, 10 * rowScale)
-          icon.anchorX = 1
-          icon.x, icon.y = 172, stripY
-          local amount = newText({ string = tostring(prize.amount), size = 11 * rowScale, color = BROWN, ax = 1 })
-          amount.x, amount.y = icon.x - 12 * rowScale, stripY
-          panel:insert(amount)
-        end
-      end
-      for i, prize in ipairs(items) do
-        local path = itemIconPath(prize.itemId)
-        if path then
-          local size = bigBox and 30 or 11.5
-          local icon = display.newImageRect(panel, path, size * 65 / 72, size)
-          if bigBox then
-            icon.x, icon.y = 135 + (i - (#items + 1) * 0.5) * 32, 38
-          else
-            icon.x, icon.y = plate.x + 21 * rowScale * 0.5 + 6 + size * 0.5 + (i - 1) * (size + 2), stripY
-          end
-        end
-      end
-    end
-    if prizeTier == tier then
-      ownPrizeY = prizeY
-    end
-    prizeY = prizeY + height * 0.96 + 8
-  end
-  local woodNote = newText({ string = composer.localized.get("Wood League has no prizes. Race to reach Bronze!"),
-    size = 11, color = BROWN, width = 180 * s, align = "center" })
-  woodNote.x, woodNote.y = LIST_W * 0.5, prizeY + 14
-  prizesContent:insert(woodNote)
-  prizeY = prizeY + 34
-  prizesView:setScrollHeight(prizeY * s)
-  prizesView:scrollToPosition({ y = -math.max(0, math.min(prizeY - LIST_H, ownPrizeY)) * s, time = 0 })
-
   -- hall of fame boards (overall score, races won), built the same way as the league list
   local function buildFameView(kind)
     local view, content = newScrollView()
@@ -296,7 +204,7 @@ function scene:create(event)
       local value = newText({ string = racerProfiles.formatCount(entry.value), size = 16, color = color, ax = 1 })
       value.x, value.y = 190, fameY + ROW_H * 0.5
       content:insert(value)
-      local rankText = entry.rank > hallOfFame.SIZE and (hallOfFame.SIZE .. "+") or tostring(entry.rank)
+      local rankText = hallOfFame.formatRank(entry.rank)
       local name = newText({ string = rankText .. ". " .. tostring(entry.username), size = 16, color = color, ax = 0 })
       fitWidth(name, 165 - value.width * value.xScale)
       name.x, name.y = 15, fameY + ROW_H * 0.5
@@ -554,14 +462,13 @@ function scene:create(event)
     listView.isVisible = false
   end
 
-  local prizesButton, fameButton
-  -- "league", "prizes", or a hall of fame board (hallOfFame.SCORE / hallOfFame.RACES)
+  local fameButton
+  -- "league" or a hall of fame board (hallOfFame.SCORE / hallOfFame.RACES)
   local mode = "league"
   local leagueTitle = title.text
   local function setMode(newMode)
     mode = newMode
     local inFame = fameViews[mode] ~= nil
-    prizesView.isVisible = mode == "prizes"
     listView.isVisible = mode == "league" and state.placed
     for kind, view in pairs(fameViews) do
       view.isVisible = kind == mode
@@ -573,8 +480,7 @@ function scene:create(event)
     title.text = inFame and composer.localized.get("Hall of Fame") or leagueTitle
     local _, rank = hallOfFame.board(inFame and mode or hallOfFame.SCORE)
     if inFame then
-      placeText.text = composer.localized.get("Rank") .. " " ..
-        (rank > hallOfFame.SIZE and (hallOfFame.SIZE .. "+") or tostring(rank))
+      placeText.text = composer.localized.get("Rank") .. " " .. hallOfFame.formatRank(rank)
     elseif state.placed then
       placeText.text = composer.localized.get("Place") .. " " .. place
     else
@@ -583,50 +489,33 @@ function scene:create(event)
     -- keep it clear of the fame button
     placeText.xScale, placeText.yScale = 1 / s, 1 / s
     fitWidth(placeText, 52)
-    if prizesButton then
-      prizesButton.changeText(mode == "league" and composer.localized.get("Prizes") or composer.localized.get("League"))
-    end
     if fameButton then
+      -- one button cycles league -> hall of fame (score) -> races won -> league
       local fameLabel = composer.localized.get("Fame")
       if mode == hallOfFame.SCORE then
         fameLabel = composer.localized.get("Races")
       elseif mode == hallOfFame.RACES then
-        fameLabel = composer.localized.get("Score")
+        fameLabel = composer.localized.get("League")
       end
       fameButton.changeText(fameLabel)
     end
   end
 
-  local function togglePrizes()
-    setMode(mode == "league" and "prizes" or "league")
-  end
-
   local function toggleFame()
     if mode == hallOfFame.SCORE then
       setMode(hallOfFame.RACES)
+    elseif mode == hallOfFame.RACES then
+      setMode("league")
     else
       setMode(hallOfFame.SCORE)
     end
   end
 
-  prizesButton = composer.newButton({
-    image = "images/gui/ranking/button.png",
-    width = 60,
-    height = 35,
-    x = 382,
-    y = 64,
-    text = { string = composer.localized.get("Prizes"), size = 14 },
-    onRelease = togglePrizes
-  })
-  sharpenLabel(prizesButton)
-  front:insert(prizesButton)
-  buttons[#buttons + 1] = prizesButton
-
   fameButton = composer.newButton({
     image = "images/gui/ranking/button.png",
     width = 60,
     height = 35,
-    x = 322,
+    x = 382,
     y = 64,
     text = { string = composer.localized.get("Fame"), size = 14 },
     onRelease = toggleFame
@@ -653,9 +542,7 @@ function scene:create(event)
   end
 
   dim:addEventListener("touch", swallowTouch)
-  if params.openPrizes then
-    togglePrizes()
-  elseif params.openHallOfFame then
+  if params.openHallOfFame then
     setMode(hallOfFame.SCORE)
   end
   composer.audio.play("dropdown_menu")

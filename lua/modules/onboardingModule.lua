@@ -852,7 +852,7 @@ function composer.onboarding.createOnboardingSteps()
 
           friendlyHelper.createMessage([[
 Wow, you're fast!
-Welcome to Fun Run 2.
+Welcome to Fun Run 2 Reborn.
 Let's have some fun!]], composer.onboarding.screenDisplayGroup, helperMonsterData)
           friendlyHelper.setOnCloseFunction(onClose)
           composer.onboarding.stepData["1"].fadeOut = true
@@ -917,7 +917,7 @@ Let's have some fun!]], composer.onboarding.screenDisplayGroup, helperMonsterDat
         composer.onboarding.hideReferences("postlobby_mapName")
         friendlyHelper.createMessage([[
 Wow, you're fast!
-Welcome to Fun Run 2, I am your friendly helper. Let's have some fun!]], composer.onboarding.screenDisplayGroup, helperMonsterData)
+Welcome to Fun Run 2 Reborn, I am your friendly helper. Let's have some fun!]], composer.onboarding.screenDisplayGroup, helperMonsterData)
       end,
       next = "3"
     },
@@ -2279,7 +2279,11 @@ local function transitionToStartGame()
 end
 
 local function bounceLogo()
-  local logo = display.newImageRect("images/gui/common/logo.png", 224, 135)
+  -- the logo and "reborn" bounce in together
+  local logo = display.newGroup()
+  local logoArt = display.newImageRect(logo, "images/gui/common/logo.png", 224, 135)
+  local logoReborn = display.newImageRect(logo, "images/gui/common/logoReborn.png", 92, 25)
+  logoReborn.y = logoArt.y + 135 * 0.5 + 25 * 0.5 - 11
   logo.x = display.contentWidth * 0.5
   logo.y = display.contentHeight * 0.25
   logo.xScale = 0.01

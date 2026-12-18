@@ -1,6 +1,6 @@
 # Pull request
 
-Thank you for helping improve FR2 Reborn. Plain language is perfect; delete the parts that don't apply.
+Thank you for helping improve Fun Run 2 Reborn. Plain language is perfect; delete the parts that don't apply.
 
 ## What changed?
 

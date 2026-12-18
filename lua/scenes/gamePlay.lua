@@ -531,6 +531,29 @@ function scene:show(event)
   end
 
   local raceKills, raceDeaths, raceSuicides = 0, 0, 0
+  -- extra tallies for achievements: kills and deaths by power up type, kills of
+  -- the race leader, and how often the player killed each racer.
+  local raceAch = { powerups = 0, lightningKills = 0, bladeKills = 0, trapKills = 0, lightningDeaths = 0,
+    bladeDeaths = 0, leaderKills = 0, killsOn = {} }
+
+  local function isRaceLeader(racerId)
+    local racer = playerList and playerList[racerId]
+    if not racer or not racer.x then
+      return false
+    end
+    for _, other in pairs(playerList) do
+      if other ~= racer and other.x then
+        if other.getPlayerGoalTime and other.getPlayerGoalTime() > 0 then
+          return false
+        end
+        if other.x > racer.x then
+          return false
+        end
+      end
+    end
+    return true
+  end
+
   local function countKill(killerId, puType, killedId)
     if not playerSelf or puType == 7 or puType == 8 or puType == 99 then
       return
@@ -540,9 +563,26 @@ function scene:show(event)
         raceSuicides = raceSuicides + 1
       else
         raceDeaths = raceDeaths + 1
+        if puType == 3 then
+          raceAch.lightningDeaths = raceAch.lightningDeaths + 1
+        elseif puType == 1 then
+          raceAch.bladeDeaths = raceAch.bladeDeaths + 1
+        end
       end
     elseif killerId == playerSelf.id then
       raceKills = raceKills + 1
+      if puType == 3 then
+        raceAch.lightningKills = raceAch.lightningKills + 1
+      elseif puType == 1 then
+        raceAch.bladeKills = raceAch.bladeKills + 1
+      elseif puType == 2 then
+        raceAch.trapKills = raceAch.trapKills + 1
+      end
+      raceAch.killsOn[killedId] = (raceAch.killsOn[killedId] or 0) + 1
+      local ok, leader = pcall(isRaceLeader, killedId)
+      if ok and leader then
+        raceAch.leaderKills = raceAch.leaderKills + 1
+      end
     end
   end
 
@@ -697,7 +737,56 @@ function scene:show(event)
 
   local selfFinishPlace
 
-  local function awardLocalRewards(placement)
+  local achievementsRecorded = false
+
+  local function recordAchievements(placement)
+    if achievementsRecorded or composer.onboarding.isActive == true then
+      return
+    end
+    achievementsRecorded = true
+    local gameInfo = composer.data.gameInfo
+    local lan = gameInfo.gameType == 5
+    local team = gameInfo.teamMode and true or false
+    local mostKillsOnOne = 0
+    for _, count in pairs(raceAch.killsOn) do
+      mostKillsOnOne = math.max(mostKillsOnOne, count)
+    end
+    local teamWin = false
+    if team and gameInfo.stats and gameInfo.stats.team then
+      local ok, result = pcall(teamRace.resultFor, gameInfo.stats, gameInfo.stats.team)
+      teamWin = ok and result == "win"
+    end
+    local inClan = false
+    if gameInfo.ranked or team then
+      local ok, result = pcall(function()
+        return require("lua.modules.clanSimulation").inClan()
+      end)
+      inClan = ok and result or false
+    end
+    pcall(require("lua.modules.achievements").recordRace, {
+      place = placement,
+      kills = raceKills,
+      deaths = raceDeaths,
+      suicides = raceSuicides,
+      powerups = raceAch.powerups,
+      lightningKills = raceAch.lightningKills,
+      bladeKills = raceAch.bladeKills,
+      trapKills = raceAch.trapKills,
+      lightningDeaths = raceAch.lightningDeaths,
+      bladeDeaths = raceAch.bladeDeaths,
+      leaderKills = raceAch.leaderKills,
+      mostKillsOnOne = mostKillsOnOne,
+      practice = not (gameInfo.ranked or team or lan),
+      lan = lan,
+      team = team,
+      teamWin = teamWin,
+      quickPlay = gameInfo.gameType == 0 and (gameInfo.ranked or team) and true or false,
+      clan = inClan,
+      ratingDelta = gameInfo.ranked and tonumber(gameInfo.stats and gameInfo.stats.r) or 0
+    })
+  end
+
+  local function applyLocalRewards(placement)
     if composer.data.gameInfo.stats and composer.data.gameInfo.stats.rewardsApplied then
       return
     end
@@ -754,6 +843,13 @@ function scene:show(event)
       composer.league = leagueResult.popup or composer.league
     end
     composer.data.gameInfo.stats.rewardsApplied = true
+  end
+
+  -- achievements and daily challenges are recorded after the rewards, so they can
+  -- see the league rating change
+  local function awardLocalRewards(placement)
+    applyLocalRewards(placement)
+    recordAchievements(placement)
   end
 
   local BOT_FINISH_GRACE = 15000
@@ -1361,6 +1457,7 @@ function scene:show(event)
       local powerUpId = playerSelf.getPowerUp()
       if 0 < powerUpId and powerUpImageReady or tutorialPU then
         playerSelf.usedPowerUp()
+        raceAch.powerups = raceAch.powerups + 1
         local xPos, yPos = powerUps.usePowerUp(powerUpId, playerSelf.id, myPlayerId, playerSelf, 0, 0, cameraGroup,
           screenGroup, playerList)
         local list = {

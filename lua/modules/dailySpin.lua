@@ -42,7 +42,9 @@ function M.pickMysteryItem()
   for _, listName in ipairs(MYSTERY_LISTS) do
     local list = composer.storeConfig[listName] and composer.storeConfig[listName]() or {}
     for _, item in ipairs(list) do
-      if item.key and tonumber(item.key) and tonumber(item.key) > 0 and item.price and not owned[tostring(item.key)] then
+      -- achievement rewards are only ever earned through their achievement
+      if item.key and tonumber(item.key) and tonumber(item.key) > 0 and item.price and not owned[tostring(item.key)]
+          and not item.achievementPrize and not (item.seasonal and not item.seasonalActive) then
         candidates[#candidates + 1] = tonumber(item.key)
       end
     end

@@ -27,10 +27,10 @@
                 "id": 3,
                 "pool": 3,
                 "title": "Daily dose",
-                "text": "Get 50 Wins",
+                "text": "Get 10 Wins",
                 "image": "3",
                 "hidden":false,
-                "goal": 50,
+                "goal": 10,
                 "spinReward":1
             },
             "4": {
@@ -47,20 +47,20 @@
                 "id": 5,
                 "pool": 3,
                 "title": "Hold my hand",
-                "text": "Die 150 times",
+                "text": "Die 60 times",
                 "image": "3",
                 "hidden":false,
-                "goal": 150,
+                "goal": 60,
                 "spinReward":1
             },
             "6": {
                 "id": 6,
                 "pool": 3,
                 "title": "Addicted",
-                "text": "Play 100 Games",
+                "text": "Play 25 Games",
                 "image": "3",
                 "hidden":false,
-                "goal": 100,
+                "goal": 25,
                 "spinReward":1
             },
             "7": {
@@ -69,7 +69,7 @@
                 "title": "Shopping spree",
                 "text": "Buy an item from the Shop",
                 "image": "1",
-                "hidden":true,
+                "hidden":false,
                 "goal": 1,
                 "spinReward":1
             },
@@ -97,10 +97,10 @@
                 "id": 10,
                 "pool": 2,
                 "title": "Wrecking ball",
-                "text": "Get 25 Friend Kills",
+                "text": "15 kills in 2v2 or LAN",
                 "image": "2",
                 "hidden":false,
-                "goal": 25,
+                "goal": 15,
                 "spinReward":1
             },
             "11": {
@@ -137,17 +137,17 @@
                 "id": 14,
                 "pool": 2,
                 "title": "U wot m8",
-                "text": "Play 5 friend games",
+                "text": "Play 3 2v2 or LAN games",
                 "image": "2",
                 "hidden":false,
-                "goal": 5,
+                "goal": 3,
                 "spinReward":1
             },
             "15": {
                 "id": 15,
                 "pool": 2,
                 "title": "Friends galore",
-                "text": "Play a full friend game",
+                "text": "Play a 2v2 or LAN game",
                 "image": "2",
                 "hidden":false,
                 "goal": 1,
@@ -157,7 +157,7 @@
                 "id": 16,
                 "pool": 2,
                 "title": "Alpha",
-                "text": "Win a full friend game",
+                "text": "Win a 2v2 or LAN game",
                 "image": "2",
                 "hidden":false,
                 "goal": 1,
@@ -167,40 +167,40 @@
                 "id": 17,
                 "pool": 3,
                 "title": "I am become death",
-                "text": "Get 300 kills",
+                "text": "Get 100 kills",
                 "image": "3",
                 "hidden":false,
-                "goal": 300,
+                "goal": 100,
                 "spinReward":1
             },
             "18": {
                 "id": 18,
                 "pool": 3,
                 "title": "Comatosed",
-                "text": "Die 150 times",
+                "text": "Die 100 times",
                 "image": "3",
                 "hidden":false,
-                "goal": 150,
+                "goal": 100,
                 "spinReward":1
             },
             "19": {
                 "id": 19,
                 "pool": 3,
                 "title": "Invincible",
-                "text": "Win 10 games in a row",
+                "text": "Win 5 games in a row",
                 "image": "3",
                 "hidden":false,
-                "goal": 10,
+                "goal": 5,
                 "spinReward":1
             },
             "20": {
                 "id": 20,
                 "pool": 3,
                 "title": "To the top",
-                "text": "Gain 300 rating",
+                "text": "Gain 150 rating",
                 "image": "3",
                 "hidden":false,
-                "goal": 300,
+                "goal": 150,
                 "spinReward":1
             }
         }
@@ -209,820 +209,808 @@
         "1": {
             "title": "Serial Killer",
             "image": "17",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
-                    "text": "50 Kills!",
+                    "text": "25 Kills!",
                     "min": 0,
-                    "max": 50,
-                    "softCurrencyReward":50,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQAQ",
-                    "appleAchievementId":"1"
+                    "max": 25,
+                    "softCurrencyReward": 50,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQAQ",
+                    "appleAchievementId": "1"
                 },
                 {
-                    "text": "400 Kills!",
-                    "min": 50,
-                    "max": 400,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQAg",
-                    "appleAchievementId":"2"
+                    "text": "150 Kills!",
+                    "min": 25,
+                    "max": 150,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQAg",
+                    "appleAchievementId": "2"
                 },
                 {
-                    "text": "9000 Kills!",
-                    "min": 400,
-                    "max": 9000,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQAw",
-                    "appleAchievementId":"3"
+                    "text": "1000 Kills!",
+                    "min": 150,
+                    "max": 1000,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQAw",
+                    "appleAchievementId": "3"
                 }
             ]
         },
         "2": {
             "title": "Better off Dead",
             "image": "13",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
-                    "text": "Die 100 times!",
+                    "text": "Die 50 times!",
                     "min": 0,
-                    "max": 100,
-                    "softCurrencyReward":50,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQBA",
-                    "appleAchievementId":"4"
+                    "max": 50,
+                    "softCurrencyReward": 50,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQBA",
+                    "appleAchievementId": "4"
                 },
                 {
-                    "text": "Die 750 times!",
-                    "min": 100,
-                    "max": 750,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQBQ",
-                    "appleAchievementId":"5"
+                    "text": "Die 300 times!",
+                    "min": 50,
+                    "max": 300,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQBQ",
+                    "appleAchievementId": "5"
                 },
                 {
-                    "text": "Die 18000 times!",
-                    "min": 750,
-                    "max": 18000,
-                    "softCurrencyReward":350,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQBg",
-                    "appleAchievementId":"6"
+                    "text": "Die 1500 times!",
+                    "min": 300,
+                    "max": 1500,
+                    "softCurrencyReward": 300,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQBg",
+                    "appleAchievementId": "6"
                 }
             ]
         },
         "3": {
             "title": "Clumsy",
             "image": "2",
-            "hidden":false,
-            "steps": [{
-                "text": "40 Suicides!",
-                "min":0,
-                "max":40,
-                "softCurrencyReward":20,
-                "googleAchievementId":"CgkI48zMtqsFEAIQBw",
-                "appleAchievementId":"7"
-            },
-            {
-                "text": "500 Suicides!",
-                "min": 40,
-                "max": 500,
-                "softCurrencyReward":100,
-                "googleAchievementId":"CgkI48zMtqsFEAIQCA",
-                "appleAchievementId":"8"
-            },
-            {
-                "text": "5000 Suicides!",
-                "min": 500,
-                "max": 5000,
-                "softCurrencyReward":250,
-                "googleAchievementId":"CgkI48zMtqsFEAIQCQ",
-                "appleAchievementId":"9"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "20 Suicides!",
+                    "min": 0,
+                    "max": 20,
+                    "softCurrencyReward": 20,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQBw",
+                    "appleAchievementId": "7"
+                },
+                {
+                    "text": "100 Suicides!",
+                    "min": 20,
+                    "max": 100,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQCA",
+                    "appleAchievementId": "8"
+                },
+                {
+                    "text": "500 Suicides!",
+                    "min": 100,
+                    "max": 500,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQCQ",
+                    "appleAchievementId": "9"
+                }
+            ]
         },
         "6": {
             "title": "Big player",
             "image": "10",
-            "hidden":false,
+            "hidden": false,
             "steps": [
-            {
-                "text": "Play 10 games",
-                "min": 1,
-                "max": 10,
-                "softCurrencyReward":50,
-                "googleAchievementId":"CgkI48zMtqsFEAIQCg",
-                "appleAchievementId":"10"
-            },
-            {
-                "text": "Play 500 games",
-                "min": 10,
-                "max": 500,
-                "softCurrencyReward":100,
-                "googleAchievementId":"CgkI48zMtqsFEAIQCw",
-                "appleAchievementId":"11"
-            },
-            {
-                "text": "Play 15000 games",
-                "min": 500,
-                "max": 15000,
-                "itemAwarded":518,
-                "googleAchievementId":"CgkI48zMtqsFEAIQDA",
-                "appleAchievementId":"12"
-            }]
+                {
+                    "text": "Play 10 games",
+                    "min": 0,
+                    "max": 10,
+                    "softCurrencyReward": 50,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQCg",
+                    "appleAchievementId": "10"
+                },
+                {
+                    "text": "Play 100 games",
+                    "min": 10,
+                    "max": 100,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQCw",
+                    "appleAchievementId": "11"
+                },
+                {
+                    "text": "Play 1000 games",
+                    "min": 100,
+                    "max": 1000,
+                    "itemAwarded": 518,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQDA",
+                    "appleAchievementId": "12"
+                }
+            ]
         },
         "11": {
-            "title": "Facebook",
-            "image": "20",
-            "hidden":false,
-            "steps": [{
-                "text": "Connect to Facebook",
-                "softCurrencyReward":100,
-                "min": 0,
-                "max": 1,
-                "googleAchievementId":"CgkI48zMtqsFEAIQDQ",
-                "appleAchievementId":"13"
-            }]
+            "title": "Shopper",
+            "image": "5",
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "Own 10 items",
+                    "min": 0,
+                    "max": 10,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQDQ",
+                    "appleAchievementId": "13"
+                }
+            ]
         },
         "12": {
             "title": "No friend of mine",
             "image": "7",
-            "hidden":false,
-            "steps": [{
-                    "text": "Kill 50 friends",
-                    "min":0,
-                    "max":50,
-                    "softCurrencyReward":25,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQDg",
-                    "appleAchievementId":"14"
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "10 kills in 2v2 or LAN",
+                    "min": 0,
+                    "max": 10,
+                    "softCurrencyReward": 25,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQDg",
+                    "appleAchievementId": "14"
                 },
                 {
-                    "text": "Kill 500 friends",
-                    "min": 50,
+                    "text": "100 kills in 2v2 or LAN",
+                    "min": 10,
+                    "max": 100,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQDw",
+                    "appleAchievementId": "15"
+                },
+                {
+                    "text": "500 kills in 2v2 or LAN",
+                    "min": 100,
                     "max": 500,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQDw",
-                    "appleAchievementId":"15"
-                },
-                {
-                    "text": "Kill 5000 friends",
-                    "min": 500,
-                    "max": 5000,
-                    "itemAwarded":319,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQEA",
-                    "appleAchievementId":"16"
+                    "itemAwarded": 319,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQEA",
+                    "appleAchievementId": "16"
                 }
             ]
         },
         "14": {
             "title": "Powerup Junkie",
             "image": "21",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
                     "text": "Use 50 Powerups",
                     "min": 0,
                     "max": 50,
-                    "softCurrencyReward":30,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQEQ",
-                    "appleAchievementId":"17"
+                    "softCurrencyReward": 30,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQEQ",
+                    "appleAchievementId": "17"
                 },
                 {
-                    "text": "Use 20 000 Powerups",
+                    "text": "Use 1000 Powerups",
                     "min": 50,
-                    "max": 20000,
-                    "softCurrencyReward":300,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQEg",
-                    "appleAchievementId":"18"
+                    "max": 1000,
+                    "softCurrencyReward": 300,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQEg",
+                    "appleAchievementId": "18"
                 },
                 {
-                    "text": "Use 200000 Powerups",
-                    "min": 20000,
-                    "max": 200000,
-                    "softCurrencyReward":750,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQEw",
-                    "appleAchievementId":"19"
+                    "text": "Use 10000 Powerups",
+                    "min": 1000,
+                    "max": 10000,
+                    "softCurrencyReward": 750,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQEw",
+                    "appleAchievementId": "19"
                 }
             ]
         },
         "19": {
             "title": "Meet your maker",
             "image": "23",
-            "hidden":true,
-            "steps": [{
-                "text": "Kill a Dirtybit dev",
-                "itemAwarded":519,
-                "min": 0,
-                "max": 1,
-                "googleAchievementId":"CgkI48zMtqsFEAIQFA",
-                "appleAchievementId":"20"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "Kill one racer 5 times",
+                    "min": 0,
+                    "max": 1,
+                    "itemAwarded": 519,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQFA",
+                    "appleAchievementId": "20"
+                }
+            ]
         },
         "20": {
             "title": "Challenge Master",
             "image": "22",
-            "hidden":false,
-            "steps": [{
-                "text": "3 challenges (1 day)",
-                "softCurrencyReward":150,
-                "min": 0,
-                "max": 1,
-                "googleAchievementId":"CgkI48zMtqsFEAIQFQ",
-                "appleAchievementId":"21"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "3 challenges (1 day)",
+                    "min": 0,
+                    "max": 1,
+                    "softCurrencyReward": 150,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQFQ",
+                    "appleAchievementId": "21"
+                }
+            ]
         },
         "27": {
-            "title": "Friendly",
-            "image": "8",
-            "hidden":false,
-            "steps": [{
-                    "text": "Get a friends",
-                    "min":0,
-                    "max":1,
-                    "softCurrencyReward":80,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQFg",
-                    "appleAchievementId":"22"
+            "title": "Winner",
+            "image": "9",
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "Win a race",
+                    "min": 0,
+                    "max": 1,
+                    "softCurrencyReward": 80,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQFg",
+                    "appleAchievementId": "22"
                 },
                 {
-                    "text": "Get 10 friends",
+                    "text": "Win 25 races",
                     "min": 1,
-                    "max": 10,
-                    "softCurrencyReward":500,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQFw",
-                    "appleAchievementId":"23"
+                    "max": 25,
+                    "softCurrencyReward": 500,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQFw",
+                    "appleAchievementId": "23"
                 },
                 {
-                    "text": "Get 100 friends",
-                    "min": 10,
-                    "max": 100,
-                    "softCurrencyReward":1000,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQGA",
-                    "appleAchievementId":"24"
+                    "text": "Win 250 races",
+                    "min": 25,
+                    "max": 250,
+                    "softCurrencyReward": 1000,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQGA",
+                    "appleAchievementId": "24"
                 }
             ]
         },
         "28": {
             "title": "Fun Run Master",
             "image": "9",
-            "hidden":false,
-            "steps": [{
-                "text": "Play 100 000 games",
-                "min": 1,
-                "max": 100000,
-                "itemAwarded":717,
-                "googleAchievementId":"CgkI48zMtqsFEAIQGQ",
-                "appleAchievementId":"25"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "Play 2500 games",
+                    "min": 0,
+                    "max": 2500,
+                    "itemAwarded": 717,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQGQ",
+                    "appleAchievementId": "25"
+                }
+            ]
         },
         "33": {
             "title": "Variation!",
             "image": "5",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
                     "text": "Own 2 skins",
                     "min": 0,
                     "max": 2,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQGg",
-                    "appleAchievementId":"26"
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQGg",
+                    "appleAchievementId": "26"
                 },
                 {
-                    "text": "Own 10 skins",
+                    "text": "Own 8 skins",
                     "min": 2,
-                    "max": 10,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQGw",
-                    "appleAchievementId":"27"
+                    "max": 8,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQGw",
+                    "appleAchievementId": "27"
                 },
                 {
-                    "text": "Own 40 skins",
-                    "min": 10,
-                    "max": 40,
-                    "itemAwarded":517,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQHA",
-                    "appleAchievementId":"28"
+                    "text": "Own 25 skins",
+                    "min": 8,
+                    "max": 25,
+                    "itemAwarded": 517,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQHA",
+                    "appleAchievementId": "28"
                 }
             ]
         },
         "34": {
             "title": "It's like a zoo!",
             "image": "3",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
                     "text": "Own 3 avatars",
                     "min": 0,
                     "max": 3,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQHQ",
-                    "appleAchievementId":"29"
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQHQ",
+                    "appleAchievementId": "29"
                 },
                 {
                     "text": "Own 8 avatars",
                     "min": 3,
                     "max": 8,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQHg",
-                    "appleAchievementId":"30"
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQHg",
+                    "appleAchievementId": "30"
                 },
                 {
-                    "text": "Own 20 avatars",
+                    "text": "Own 15 avatars",
                     "min": 8,
-                    "max": 20,
-                    "softCurrencyReward":500,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQHw",
-                    "appleAchievementId":"31"
+                    "max": 15,
+                    "softCurrencyReward": 500,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQHw",
+                    "appleAchievementId": "31"
                 }
             ]
         },
         "35": {
             "title": "Social",
             "image": "4",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
-                    "text": "Play 15 friend games",
+                    "text": "Play 5 2v2 or LAN games",
                     "min": 0,
-                    "max": 15,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQIA",
-                    "appleAchievementId":"32"
+                    "max": 5,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQIA",
+                    "appleAchievementId": "32"
                 },
                 {
-                    "text": "200 friend games",
-                    "min": 15,
-                    "max": 200,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQIQ",
-                    "appleAchievementId":"33"
+                    "text": "50 2v2 or LAN games",
+                    "min": 5,
+                    "max": 50,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQIQ",
+                    "appleAchievementId": "33"
                 },
                 {
-                    "text": "2000 friend games",
-                    "min": 200,
-                    "max": 2000,
-                    "itemAwarded":716,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQIg",
-                    "appleAchievementId":"34"
+                    "text": "300 2v2 or LAN games",
+                    "min": 50,
+                    "max": 300,
+                    "itemAwarded": 716,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQIg",
+                    "appleAchievementId": "34"
                 }
             ]
         },
         "36": {
             "title": "Spinner",
             "image": "18",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
-                    "text": "Spin 5 times",
+                    "text": "Spin 3 times",
                     "min": 0,
-                    "max": 5,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQIw",
-                    "appleAchievementId":"35"
+                    "max": 3,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQIw",
+                    "appleAchievementId": "35"
                 },
                 {
-                    "text": "Spin 25 times",
-                    "min": 5,
-                    "max": 25,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQJA",
-                    "appleAchievementId":"36"
+                    "text": "Spin 15 times",
+                    "min": 3,
+                    "max": 15,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQJA",
+                    "appleAchievementId": "36"
                 },
                 {
-                    "text": "Spin 250 times",
-                    "min": 25,
-                    "max": 250,
-                    "softCurrencyReward":500,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQJQ",
-                    "appleAchievementId":"37"
+                    "text": "Spin 60 times",
+                    "min": 15,
+                    "max": 60,
+                    "softCurrencyReward": 500,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQJQ",
+                    "appleAchievementId": "37"
                 }
             ]
         },
         "37": {
             "title": "Kingslayer",
             "image": "19",
-            "hidden":false,
-            "steps": [{
-                "text": "Kill player with crown",
-                "min": 0,
-                "max": 1,
-                "itemAwarded":320,
-                "googleAchievementId":"CgkI48zMtqsFEAIQJg",
-                "appleAchievementId":"38"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "Kill the race leader",
+                    "min": 0,
+                    "max": 1,
+                    "itemAwarded": 320,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQJg",
+                    "appleAchievementId": "38"
+                }
+            ]
         },
         "38": {
             "title": "Fox hunter",
             "image": "1",
-            "hidden":false,
-            "steps": [{
-                "text": "Kill a golden fox!",
-                "min": 0,
-                "max": 1,
-                "itemAwarded":520,
-                "googleAchievementId":"CgkI48zMtqsFEAIQJw",
-                "appleAchievementId":"39"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "Win 5 races in a row",
+                    "min": 0,
+                    "max": 1,
+                    "itemAwarded": 520,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQJw",
+                    "appleAchievementId": "39"
+                }
+            ]
         },
         "39": {
             "title": "To the moon!",
             "image": "16",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
-                    "text": "Reach 1 500 rating",
+                    "text": "Reach 200 rating",
                     "min": 0,
-                    "max": 1500,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQKA",
-                    "appleAchievementId":"40"
+                    "max": 200,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQKA",
+                    "appleAchievementId": "40"
                 },
                 {
-                    "text": "Reach 20 000 rating",
-                    "min": 0,
-                    "max": 20000,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQKQ",
-                    "appleAchievementId":"41"
+                    "text": "Reach 1000 rating",
+                    "min": 200,
+                    "max": 1000,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQKQ",
+                    "appleAchievementId": "41"
                 },
                 {
-                    "text": "Reach 250 000 rating",
-                    "min": 0,
-                    "max": 250000,
-                    "itemAwarded":521,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQKg",
-                    "appleAchievementId":"42"
+                    "text": "Reach 3000 rating",
+                    "min": 1000,
+                    "max": 3000,
+                    "itemAwarded": 521,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQKg",
+                    "appleAchievementId": "42"
                 }
             ]
         },
         "40": {
             "title": "Pacifist",
             "image": "24",
-            "hidden":false,
-            "steps": [{
-                "text": "0 PowerUps, 1st place",
-                "min": 0,
-                "max": 1,
-                "itemAwarded":522,
-                "googleAchievementId":"CgkI48zMtqsFEAIQKw",
-                "appleAchievementId":"43"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "0 PowerUps, 1st place",
+                    "min": 0,
+                    "max": 1,
+                    "itemAwarded": 522,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQKw",
+                    "appleAchievementId": "43"
+                }
+            ]
         },
         "41": {
             "title": "Immortal",
             "image": "15",
-            "hidden":false,
-            "steps": [{
-                "text": "Win with 0 deaths",
-                "min": 0,
-                "max": 1,
-                "softCurrencyReward":100,
-                "googleAchievementId":"CgkI48zMtqsFEAIQLA",
-                "appleAchievementId":"44"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "Win with 0 deaths",
+                    "min": 0,
+                    "max": 1,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQLA",
+                    "appleAchievementId": "44"
+                }
+            ]
         },
         "42": {
             "title": "Fun Runner",
             "image": "6",
-            "hidden":false,
+            "hidden": false,
             "steps": [
                 {
-                    "text": "Reach challenge day 30",
+                    "text": "Reach challenge day 7",
                     "min": 0,
-                    "max": 1,
-                    "itemAwarded":318,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQLQ",
-                    "appleAchievementId":"45"
+                    "max": 7,
+                    "itemAwarded": 318,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQLQ",
+                    "appleAchievementId": "45"
                 }
             ]
         },
         "43": {
             "title": "Rampage",
             "image": "11",
-            "hidden":false,
-            "steps": [{
-                "text": "15 kills in one game",
-                "min": 0,
-                "max": 1,
-                "itemAwarded":525,
-                "googleAchievementId":"CgkI48zMtqsFEAIQLg",
-                "appleAchievementId":"46"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "8 kills in one game",
+                    "min": 0,
+                    "max": 1,
+                    "itemAwarded": 525,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQLg",
+                    "appleAchievementId": "46"
+                }
+            ]
         },
         "44": {
             "title": "Ouch",
             "image": "12",
-            "hidden":false,
-            "steps": [{
-                "text": "15 deaths in one game",
-                "min": 0,
-                "max": 1,
-                "softCurrencyReward":100,
-                "googleAchievementId":"CgkI48zMtqsFEAIQLw",
-                "appleAchievementId":"47"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "10 deaths in one game",
+                    "min": 0,
+                    "max": 1,
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQLw",
+                    "appleAchievementId": "47"
+                }
+            ]
         },
         "45": {
             "title": "Zeus (one game)",
             "image": "14",
-            "hidden":false,
-            "steps": [{
-                "text": "10 lightning kills",
-                "min": 0,
-                "max": 1,
-                "itemAwarded":523,
-                "googleAchievementId":"CgkI48zMtqsFEAIQMA",
-                "appleAchievementId":"48"
-            }]
+            "hidden": false,
+            "steps": [
+                {
+                    "text": "3 lightning kills",
+                    "min": 0,
+                    "max": 1,
+                    "itemAwarded": 523,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQMA",
+                    "appleAchievementId": "48"
+                }
+            ]
         },
         "46": {
             "title": "Bonus race",
             "image": "25",
-            "hidden":false,
-            "minBuild":34,
-            "steps": [{
-                "text": "Play 100 bonus races",
-                "min": 0,
-                "max": 100,
-                "itemAwarded":524,
-                "googleAchievementId":"CgkI48zMtqsFEAIQMQ",
-                "appleAchievementId":"49"
-            }]
+            "hidden": false,
+            "minBuild": 34,
+            "steps": [
+                {
+                    "text": "Play 25 practice races",
+                    "min": 0,
+                    "max": 25,
+                    "itemAwarded": 524,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQMQ",
+                    "appleAchievementId": "49"
+                }
+            ]
         },
         "47": {
             "title": "Arms dealer",
             "image": "26",
-            "hidden":false,
-            "minBuild":35,
+            "hidden": false,
+            "minBuild": 35,
             "steps": [
                 {
-                    "text": "Try a set 10 times",
+                    "text": "Try a set 5 times",
                     "min": 0,
-                    "max": 10,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQMg",
-                    "appleAchievementId":"50"
+                    "max": 5,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQMg",
+                    "appleAchievementId": "50"
+                },
+                {
+                    "text": "Try a set 25 times",
+                    "min": 5,
+                    "max": 25,
+                    "softCurrencyReward": 1500,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQMw",
+                    "appleAchievementId": "51"
                 },
                 {
                     "text": "Try a set 100 times",
-                    "min": 10,
+                    "min": 25,
                     "max": 100,
-                    "softCurrencyReward":1500,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQMw",
-                    "appleAchievementId":"51"
-                },
-                {
-                    "text": "Try a set 1000 times",
-                    "min": 100,
-                    "max": 1000,
-                    "itemAwarded":545,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQNA",
-                    "appleAchievementId":"52"
-            }]
+                    "itemAwarded": 545,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQNA",
+                    "appleAchievementId": "52"
+                }
+            ]
         },
         "48": {
             "title": "Infection",
-            "image": "27",
-            "hidden":true,
-            "minBuild":37,
+            "image": "14",
+            "hidden": false,
+            "minBuild": 37,
             "steps": [
                 {
-                    "text": "Killed by infected",
+                    "text": "Get hit by lightning 10x",
                     "min": 0,
-                    "max": 1,
-                    "itemAwarded":628,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQNQ",
-                    "appleAchievementId":"53"
+                    "max": 10,
+                    "itemAwarded": 628,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQNQ",
+                    "appleAchievementId": "53"
                 }
             ]
         },
         "49": {
             "title": "Join a Clan",
             "image": "28",
-            "hidden":false,
-            "minBuild":38,
+            "hidden": false,
+            "minBuild": 38,
             "steps": [
                 {
                     "text": "Join a clan",
                     "min": 0,
                     "max": 1,
-                    "softCurrencyReward":200,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQNg",
-                    "appleAchievementId":"54"
+                    "softCurrencyReward": 200,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQNg",
+                    "appleAchievementId": "54"
                 }
             ]
         },
         "50": {
             "title": "Clan Player",
             "image": "29",
-            "hidden":false,
-            "minBuild":38,
+            "hidden": false,
+            "minBuild": 38,
             "steps": [
                 {
                     "text": "10 games in a clan",
                     "min": 0,
                     "max": 10,
-                    "softCurrencyReward":50,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQNw",
-                    "appleAchievementId":"55"
+                    "softCurrencyReward": 50,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQNw",
+                    "appleAchievementId": "55"
                 },
                 {
-                    "text": "100 games in a clan",
+                    "text": "50 games in a clan",
                     "min": 10,
-                    "max": 100,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQOA",
-                    "appleAchievementId":"56"
+                    "max": 50,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQOA",
+                    "appleAchievementId": "56"
                 },
                 {
-                    "text": "1000 games in a clan",
-                    "min": 100,
-                    "max": 1000,
-                    "itemAwarded":549,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQOQ",
-                    "appleAchievementId":"57"
-            }]
+                    "text": "250 games in a clan",
+                    "min": 50,
+                    "max": 250,
+                    "itemAwarded": 549,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQOQ",
+                    "appleAchievementId": "57"
+                }
+            ]
         },
         "51": {
             "title": "2v2 Player",
             "image": "30",
-            "hidden":false,
-            "minBuild":38,
+            "hidden": false,
+            "minBuild": 38,
             "steps": [
                 {
-                    "text": "Play 10 2v2 Games",
+                    "text": "Play 5 2v2 Games",
                     "min": 0,
-                    "max": 10,
-                    "softCurrencyReward":50,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQOg",
-                    "appleAchievementId":"58"
+                    "max": 5,
+                    "softCurrencyReward": 50,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQOg",
+                    "appleAchievementId": "58"
                 },
                 {
-                    "text": "Play 100 2v2 Games",
-                    "min": 10,
-                    "max": 100,
-                    "softCurrencyReward":250,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQOw",
-                    "appleAchievementId":"59"
+                    "text": "Play 50 2v2 Games",
+                    "min": 5,
+                    "max": 50,
+                    "softCurrencyReward": 250,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQOw",
+                    "appleAchievementId": "59"
                 },
                 {
-                    "text": "Play 1000 2v2 Games",
-                    "min": 100,
-                    "max": 1000,
-                    "softCurrencyReward":1000,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQPA",
-                    "appleAchievementId":"60"
-            }]
+                    "text": "Play 250 2v2 Games",
+                    "min": 50,
+                    "max": 250,
+                    "softCurrencyReward": 1000,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQPA",
+                    "appleAchievementId": "60"
+                }
+            ]
         },
         "52": {
             "title": "Infectious",
-            "image": "27",
-            "hidden":true,
-            "minBuild":37,
+            "image": "26",
+            "hidden": false,
+            "minBuild": 37,
             "steps": [
                 {
-                    "text": "Infect 10 players",
+                    "text": "10 blade kills",
                     "min": 0,
                     "max": 10,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQPQ",
-                    "appleAchievementId":"61"
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQPQ",
+                    "appleAchievementId": "61"
                 },
                 {
-                    "text": "Infect 100 players",
+                    "text": "50 blade kills",
                     "min": 10,
-                    "max": 100,
-                    "softCurrencyReward":150,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQPg",
-                    "appleAchievementId":"62"
+                    "max": 50,
+                    "softCurrencyReward": 150,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQPg",
+                    "appleAchievementId": "62"
                 },
                 {
-                    "text": "Infect 1000 players",
-                    "min": 100,
-                    "max": 1000,
-                    "softCurrencyReward":500,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQPw",
-                    "appleAchievementId":"63"
-            }]
+                    "text": "250 blade kills",
+                    "min": 50,
+                    "max": 250,
+                    "softCurrencyReward": 500,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQPw",
+                    "appleAchievementId": "63"
+                }
+            ]
         },
         "53": {
             "title": "Pumpfection '16",
             "image": "31",
-            "hidden":true,
-            "minBuild":50,
+            "hidden": false,
+            "minBuild": 50,
             "steps": [
                 {
-                    "text": "Killed by pumpkin saw",
+                    "text": "Get killed by a blade 25x",
                     "min": 0,
-                    "max": 1,
-                    "itemAwarded":1212,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQQA",
-                    "appleAchievementId":"64"
+                    "max": 25,
+                    "itemAwarded": 1212,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQQA",
+                    "appleAchievementId": "64"
                 }
             ]
         },
         "54": {
             "title": "Pumpfectious '16",
             "image": "32",
-            "hidden":true,
-            "minBuild":50,
+            "hidden": false,
+            "minBuild": 50,
             "steps": [
                 {
-                    "text": "10 pumpkin saw kills",
+                    "text": "10 trap kills",
                     "min": 0,
                     "max": 10,
-                    "softCurrencyReward":100,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQQQ",
-                    "appleAchievementId":"65"
+                    "softCurrencyReward": 100,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQQQ",
+                    "appleAchievementId": "65"
                 },
                 {
-                    "text": "100 pumpkin saw kills",
+                    "text": "50 trap kills",
                     "min": 10,
-                    "max": 100,
-                    "softCurrencyReward":150,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQQg",
-                    "appleAchievementId":"66"
+                    "max": 50,
+                    "softCurrencyReward": 150,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQQg",
+                    "appleAchievementId": "66"
                 },
                 {
-                    "text": "1000 pumpkin saw kills",
-                    "min": 100,
-                    "max": 1000,
-                    "softCurrencyReward":500,
-                    "googleAchievementId":"CgkI48zMtqsFEAIQQw",
-                    "appleAchievementId":"67"
-            }]
+                    "text": "250 trap kills",
+                    "min": 50,
+                    "max": 250,
+                    "softCurrencyReward": 500,
+                    "googleAchievementId": "CgkI48zMtqsFEAIQQw",
+                    "appleAchievementId": "67"
+                }
+            ]
         }
     },
-    "earnCoins":{
+    "earnCoins": {
         "1": {
-                "id": 1,
-                "title": "Video time",
-                "text": "Watch a video",
-                "image": "1",
-                "goal": 1,
-                "video":true,
-                "softCurrencyReward":20
-            },
+            "id": 1,
+            "title": "Video time",
+            "text": "Watch a video",
+            "image": "1",
+            "goal": 1,
+            "video": true,
+            "softCurrencyReward": 20
+        },
         "2": {
-                "id": 2,
-                "title": "Facebook",
-                "text": "Like Fun Run",
-                "image": "1",
-                "goal": 1,
-                "link":"https://www.facebook.com/funrungame",
-                "softCurrencyReward":25
-            },
-        "3": {
-                "id": 3,
-                "title": "Twitter",
-                "text": "Follow Fun Run",
-                "image": "1",
-                "goal": 1,
-                "link":"https://twitter.com/TheFunRun",
-                "softCurrencyReward":25
-            },
-        "4": {
-                "id": 4,
-                "title": "Facebook",
-                "text": "Like Dirtybit",
-                "image": "1",
-                "goal": 1,
-                "link":"https://www.facebook.com/dirtybitgames",
-                "softCurrencyReward":25
-            },
-        "5": {
-                "id": 5,
-                "title": "Twitter",
-                "text": "Follow Dirtybit",
-                "image": "1",
-                "goal": 1,
-                "link":"https://twitter.com/DirtybitGames",
-                "softCurrencyReward":25
-            },
-        "6": {
-                "id": 6,
-                "title": "Fun Run T-shirts",
-                "text": "Have a look",
-                "image": "1",
-                "goal": 1,
-                "link":"http://www.amazon.com/Fun-Run/pages/default?pageId=TOM97UXMSJO4JU&channel=EarnMoreCoinsScene",
-                "softCurrencyReward":50
-            },
+            "id": 2,
+            "title": "Discord",
+            "text": "Join our Discord",
+            "image": "1",
+            "goal": 1,
+            "link": "https://discord.gg/k8XM2k23kd",
+            "softCurrencyReward": 50
+        },
         "7": {
-                "id": 7,
-                "title": "Onboarding money",
-                "text": "Buy some stuff",
-                "image": "1",
-                "goal": 1,
-                "hidden":true,
-                "softCurrencyReward":200
-            },
-        "8": {
-                "id": 8,
-                "title": "Fun Run Arena",
-                "text": "Check it out!",
-                "image": "1",
-                "goal": 1,
-                "hidden":false,
-                "link":"https://dirtybit.com/funrunarena",
-                "softCurrencyReward":50
-            }
+            "id": 7,
+            "title": "Onboarding money",
+            "text": "Buy some stuff",
+            "image": "1",
+            "goal": 1,
+            "hidden": true,
+            "softCurrencyReward": 200
+        }
     },
     "consecutiveLogins":{
         "1": {

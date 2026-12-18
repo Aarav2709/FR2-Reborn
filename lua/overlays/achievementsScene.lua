@@ -27,6 +27,14 @@ function scene:create(event)
   local claimingAchivements = {}
   local claimingEarnCoins = {}
   composer.overlayWithNetwork = true
+  -- offline the achievements, daily challenges and earn coins come from local
+  -- modules; earn coins also carries the free daily spin.
+  local offline = composer.config.offlineMode
+  local localAchievements = offline and require("lua.modules.achievements")
+  if offline then
+    composer.data.achievementToClaim = localAchievements.claimableCount()
+    composer.data.dailyToClaim = require("lua.modules.dailyChallenges").claimableCount()
+  end
   if event.params and event.params.activeTable then
     activeTableInt = event.params.activeTable
   elseif composer.data.dailyToClaim > 0 then
@@ -36,7 +44,7 @@ function scene:create(event)
   end
   local moneyText = composer.newText({
     string = "",
-    size = 16,
+    size = 14,
     color = {
       1,
       1,
@@ -49,9 +57,12 @@ function scene:create(event)
   alphaBackground:setFillColor(0, 0, 0, 0.5882352941176471)
   alphaBackground.x = display.screenOriginX
   alphaBackground.y = display.screenOriginY
+  -- the window is laid out on a 480x320 design and scaled evenly to fit the
+  -- screen (stretching it to the screen's width broke it on wide screens).
+  local box = require("lua.modules.screen").designBox(480, 320)
   local contentGroup = display.newGroup()
-  contentGroup.xScale = display.contentWidth / 480
-  contentGroup.yScale = display.contentHeight / 320
+  contentGroup.xScale, contentGroup.yScale = box.scale, box.scale
+  contentGroup.x, contentGroup.y = box.left, box.top
   local tableBackground = display.newImageRect("images/gui/friends/mainWindow.png", 330, 320)
   tableBackground.anchorX = 0.5
   tableBackground.anchorY = 0
@@ -67,15 +78,24 @@ function scene:create(event)
   tableTitleBakground.anchorY = 0
   tableTitleBakground.x = 240
   tableTitleBakground.y = 0
-  local backgroundCoins = display.newImageRect("images/gui/market/currentCoins.png", 70, 53)
+  -- gems and coins, in the top right corner like the other overlays
+  local backgroundCoins = display.newImageRect("images/gui/market/currentCoins.png", 70, 81)
   backgroundCoins.anchorX = 0
   backgroundCoins.anchorY = 0
-  backgroundCoins.x = 410
-  backgroundCoins.y = 0
+  backgroundCoins.x = box.SR - 80
+  backgroundCoins.y = box.T
+  local gemText = composer.newText({
+    string = tostring(composer.database.getGems()),
+    size = 14,
+    x = backgroundCoins.x + 24,
+    y = backgroundCoins.y + 41,
+    ax = 0,
+    color = { 1, 1, 1 }
+  })
   local infoText = composer.newText({
     string = composer.localized.get("Friends"),
     size = 30,
-    x = display.contentWidth * 0.5,
+    x = 240,
     y = 16,
     color = {
       1,
@@ -103,7 +123,7 @@ function scene:create(event)
   local infoTextServer = composer.newText({
     string = composer.localized.get("Loading"),
     size = 20,
-    x = display.contentWidth * 0.5,
+    x = 240,
     y = 150
   })
 
@@ -111,8 +131,9 @@ function scene:create(event)
     moneyText.text = newMoney
     moneyText.anchorX = 0
     moneyText.anchorY = 0.5
-    moneyText.x = 430
-    moneyText.y = 40
+    moneyText.x = backgroundCoins.x + 24
+    moneyText.y = backgroundCoins.y + 69
+    gemText.text = tostring(composer.database.getGems())
   end
 
   local function refreshMoney()
@@ -223,8 +244,8 @@ function scene:create(event)
         dailySorted = true
         sortTable(dailyTable)
       end
+      -- scrolls: with the challenge day there are more rows than fit
       challangesTable.createTable(dailyTable, contentGroup)
-      challangesTable.getTable():setIsLocked(true)
       showDaily()
     elseif newTable == 2 then
       if overrideSortTable or not achSorted then
@@ -318,11 +339,11 @@ function scene:create(event)
   end
 
   closeOverlayButton = composer.newButton({
-    x = 370,
-    y = 34,
+    x = 372,
+    y = 19,
     width = 43,
     height = 38,
-    image = "images/gui/common/buttonClosePopup.png",
+    image = "images/gui/common/buttonClosePopupRed.png",
     onRelease = closeOverlayButtonEvent
   })
 
@@ -503,6 +524,9 @@ function scene:create(event)
           end
         end
         composer.data.achievementToClaim = composer.data.achievementToClaim - 1
+        if offline then
+          composer.data.achievementToClaim = localAchievements.claimableCount()
+        end
         if 0 > composer.data.achievementToClaim then
           composer.data.achievementToClaim = 0
         end
@@ -564,6 +588,7 @@ function scene:create(event)
     contentGroup:insert(infoTextServer)
     contentGroup:insert(backgroundCoins)
     contentGroup:insert(moneyText)
+    contentGroup:insert(gemText)
     group:insert(contentGroup)
   end
 
@@ -585,6 +610,25 @@ function scene:create(event)
 
   allAchivements = composer.awards.getAchievements()
   allEarnCoins = composer.awards.getEarnCoins()
+  if offline then
+    for i = #allAchivements, 1, -1 do
+      if not localAchievements.isTracked(allAchivements[i].id) then
+        table.remove(allAchivements, i)
+      end
+    end
+    -- the free daily spin, claimed through the wheel
+    local dailySpin = require("lua.modules.dailySpin")
+    local spinReady = dailySpin.hasFreeSpin()
+    allEarnCoins[#allEarnCoins + 1] = {
+      id = 900,
+      title = composer.localized.get("Daily Spin"),
+      text = spinReady and "Free spin ready!" or ("Next free spin in " .. dailySpin.timeUntilFreeSpinText()),
+      image = "1",
+      goal = 1,
+      spinReward = 1,
+      serverStatus = (not spinReady) and { p = 1, c = 1 } or nil
+    }
+  end
   updateDisplayGroup()
   addListeners()
   updateMoneyText(money)

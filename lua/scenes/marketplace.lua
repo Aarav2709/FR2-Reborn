@@ -53,6 +53,8 @@ end
 function scene:create(event)
   local screenGroup = self.view
   computeBox()
+  -- today's sales (offline they are made locally)
+  require("lua.modules.shopSales").refresh()
   local artGroup = display.newGroup()
   local listGroup = display.newGroup()
   local uiGroup = display.newGroup()

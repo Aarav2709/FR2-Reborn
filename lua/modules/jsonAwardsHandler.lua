@@ -44,8 +44,20 @@ function M.getAwardText(awardId)
   return text
 end
 
+-- the challenge day is not in awards.json: lua.modules.dailyChallenges builds it
+local function loginChallenge(id)
+  local daily = package.loaded["lua.modules.dailyChallenges"] or require("lua.modules.dailyChallenges")
+  if tonumber(id) == daily.LOGIN_ID then
+    return daily.loginChallenge()
+  end
+end
+
 function M.getDailyChallengeImage(id)
   reloadConfigIfNil()
+  local login = loginChallenge(id)
+  if login then
+    return login.image
+  end
   local image = "1"
   for key, value in pairs(configInput.dailyChallenges.challenges) do
     if tonumber(key) == tonumber(id) then
@@ -61,6 +73,10 @@ end
 
 function M.getDailyChallengeName(id)
   reloadConfigIfNil()
+  local login = loginChallenge(id)
+  if login then
+    return login.title
+  end
   for i, value in pairs(configInput.dailyChallenges.challenges) do
     if tonumber(i) == tonumber(id) then
       return value.title
@@ -71,6 +87,10 @@ end
 
 function M.getDailyChallenge(id)
   reloadConfigIfNil()
+  local login = loginChallenge(id)
+  if login then
+    return login
+  end
   for i, value in pairs(configInput.dailyChallenges.challenges) do
     if tonumber(i) == tonumber(id) then
       return value

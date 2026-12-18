@@ -4,6 +4,8 @@ local layoutGroup = require("lua.modules.layoutGroup")
 local screen = require("lua.modules.screen")
 local dailySpin = require("lua.modules.dailySpin")
 local offlineLeague = require("lua.modules.offlineLeague")
+local achievements = require("lua.modules.achievements")
+local dailyChallenges = require("lua.modules.dailyChallenges")
 local newsfeed = require("lua.overlays.newsfeed")
 local pcMode = require("lua.modules.pcMode")
 local scene = composer.newScene()
@@ -13,7 +15,17 @@ if "simulator" ~= system.getInfo("environment") then
   local success, plugin = pcall(require, "plugin.notifications")
   if success then notificationPlugin = plugin end
 end
-local backgroundImage, bearHead, logo, buttonStick, buttonStickClan
+local backgroundImage, bearHead, logo, logoReborn, buttonStick, buttonStickClan
+-- "reborn" hangs under the logo, overlapping its bottom a little
+local REBORN_W, REBORN_H, REBORN_OVERLAP = 100, 27, 12
+local function placeReborn()
+  if logo and logoReborn then
+    local s = logo.xScale
+    logoReborn.xScale, logoReborn.yScale = s, s
+    logoReborn.x = logo.x
+    logoReborn.y = logo.y + (logo.height * 0.5 + REBORN_H * 0.5 - REBORN_OVERLAP) * s
+  end
+end
 local playerAvatarGroup, playerAvatar
 local btnPlay, btnClan, btnSettings, btnNewsfeedSubtleSettings, btnRanking, btnFriends, btnCustomize, btnEarnCoins
 local tutorialLoadingScreen, loadText
@@ -67,7 +79,7 @@ function scene:create(event)
   end
 
   local function btnEarnCoinsRelease(event)
-    if composer.comm.isOnline() then
+    if composer.comm.isOnline() or composer.config.offlineMode then
       local options = { isModal = true }
       composer.showOverlay("lua.overlays.achievementsScene", options)
     else
@@ -79,6 +91,7 @@ function scene:create(event)
   backgroundImage = display.newImageRect(seasonal.menuBackground(), 1920, 1080)
   bearHead = display.newImageRect("images/gui/common/bgMainBear.png", 62, 60)
   logo = display.newImageRect("images/gui/common/logo.png", 244, 155)
+  logoReborn = display.newImageRect("images/gui/common/logoReborn.png", REBORN_W, REBORN_H)
   buttonStick = display.newImageRect("images/gui/mainMenu/buttonPlayStick.png", 150, 140)
   buttonStickClan = display.newImageRect("images/gui/mainMenu/buttonPlayStick.png", 90, 90)
   btnPlay = composer.newButton({
@@ -90,9 +103,9 @@ function scene:create(event)
     y = 0
   })
   btnClan = composer.newButton({
-    image = "images/gui/ranking/tab_clans.png",
-    width = 58,
-    height = 58,
+    image = "images/gui/mainMenu/buttonClans.png",
+    width = 62,
+    height = 62,
     onRelease = btnClanRelease,
     x = 0,
     y = 0
@@ -181,10 +194,19 @@ function scene:create(event)
     local stackScale = math.min(height / 400, 1.25)
 
     screen.cover(backgroundImage)
+    -- a light blur keeps the menu art behind the buttons
+    if not backgroundImage.fill.effect then
+      backgroundImage.fill.effect = "filter.blurGaussian"
+      backgroundImage.fill.effect.horizontal.blurSize = 3
+      backgroundImage.fill.effect.horizontal.sigma = 1.5
+      backgroundImage.fill.effect.vertical.blurSize = 3
+      backgroundImage.fill.effect.vertical.sigma = 1.5
+    end
     if logo then
-      logo.xScale, logo.yScale = stackScale, stackScale
+      logo.xScale, logo.yScale = stackScale * 0.85, stackScale * 0.85
       logo.x = centerX
       logo.y = top + height * 0.25
+      placeReborn()
     end
     if playerAvatarGroup then
       local avatarScale = 1.2 * stackScale
@@ -213,7 +235,7 @@ function scene:create(event)
     local leftX = screen.safeLeft + 50
     if btnClan then
       btnClan.x = leftX
-      btnClan.y = bottom - 31
+      btnClan.y = bottom - 28
     end
     if buttonStickClan then
       buttonStickClan.x = leftX
@@ -317,6 +339,10 @@ function scene:create(event)
       })
       uiGroup:insert(notificationText[2])
     end
+    if composer.config.offlineMode then
+      composer.data.achievementToClaim = achievements.claimableCount()
+      composer.data.dailyToClaim = dailyChallenges.claimableCount()
+    end
     local achievementNotifications = (composer.data.dailyToClaim or 0) + (composer.data.achievementToClaim or 0)
     if dailySpin.hasFreeSpin() then
       achievementNotifications = achievementNotifications + 1
@@ -349,6 +375,7 @@ function scene:create(event)
     screenGroup:insert(1, backgroundImage)
     uiGroup:insert(playerAvatarGroup)
     uiGroup:insert(logo)
+    uiGroup:insert(logoReborn)
     uiGroup:insert(buttonStick)
     uiGroup:insert(buttonStickClan)
     uiGroup:insert(btnPlay)
@@ -406,9 +433,8 @@ function scene:create(event)
       { "Play", btnPlayRelease },
       { "Shop", btnCustomizeRelease },
       { "Leagues", btnRankingRelease },
-      { "Hall of Fame", function() composer.showOverlay("lua.overlays.league", { isModal = true, params = { openHallOfFame = true } }) end },
       { "Clans", btnClanRelease },
-      { "Daily Spin", btnEarnCoinsRelease },
+      { "Achievements", btnEarnCoinsRelease },
       { "News", btnNewsfeedSubtleSettingsRelease },
       { "Settings", btnSettingsRelease },
       { "Quit", function() native.requestExit() end }
@@ -467,11 +493,13 @@ function scene:create(event)
       local listH = #planks * PLANK_H + (#planks - 1) * PLANK_GAP
       local CURRENCY_H = 22
       local logoRoom = height - (listH + 14 + 14 + CURRENCY_H) - 20
-      local logoScale = math.max(0.2, math.min((PLANK_W - 30) / logo.width, logoRoom / logo.height))
-      local logoH = logo.height * logoScale
+      local stackH = logo.height + REBORN_H - REBORN_OVERLAP
+      local logoScale = math.max(0.2, math.min((PLANK_W - 30) / logo.width, logoRoom / stackH))
+      local logoH = stackH * logoScale
       local columnTop = top + (height - (logoH + 14 + listH + 14 + CURRENCY_H)) * 0.5
       logo.xScale, logo.yScale = logoScale, logoScale
-      logo.x, logo.y = columnX, columnTop + logoH * 0.5
+      logo.x, logo.y = columnX, columnTop + logo.height * logoScale * 0.5
+      placeReborn()
       local firstY = columnTop + logoH + 14 + PLANK_H * 0.5
       for i, plank in ipairs(planks) do
         plank.restX = columnX
@@ -557,25 +585,42 @@ function scene:show(event)
   end
 
   local saleBackground, saleItem, infoText, timeLeftText
+  local SALE_SCALE = 0.68
+  local function saleTimeText(timeLeft)
+    if not timeLeft then
+      return ""
+    end
+    local minutes = math.floor(timeLeft / 60)
+    local hours = math.floor(minutes / 60)
+    local days = math.floor(hours / 24)
+    if days > 0 then
+      return days .. "d " .. (hours - days * 24) .. "h"
+    end
+    return hours .. "h " .. (minutes - hours * 60) .. "m"
+  end
   layoutSaleGroup = function()
-    local contentLeft = display.screenOriginX
-    local contentTop = display.screenOriginY
-    local contentWidth = display.actualContentWidth
+    -- the sign is a corner piece (its top and right edges are cut flat), so it
+    -- sits flush in the top right corner. positions are in the sign's art
+    -- (110x149) scaled by SALE_SCALE: the top panel holds the art and "SALE",
+    -- the bottom one the time left.
+    local right = display.screenOriginX + display.actualContentWidth
+    local top = display.screenOriginY
+    local centerX = right - (110 - 63) * SALE_SCALE
     if saleBackground then
-      saleBackground.x = contentLeft + contentWidth
-      saleBackground.y = contentTop
+      saleBackground.x = right
+      saleBackground.y = top
     end
-    if saleItem and saleBackground then
-      saleItem.x = saleBackground.x - 36
-      saleItem.y = saleBackground.y + 14
+    if saleItem then
+      saleItem.x = centerX
+      saleItem.y = top + 32 * SALE_SCALE
     end
-    if infoText and saleBackground then
-      infoText.x = saleBackground.x - 34
-      infoText.y = saleBackground.y + 40
+    if infoText then
+      infoText.x = centerX
+      infoText.y = top + 70 * SALE_SCALE
     end
-    if timeLeftText and saleBackground then
-      timeLeftText.x = saleBackground.x - 38
-      timeLeftText.y = saleBackground.y + 54
+    if timeLeftText then
+      timeLeftText.x = centerX
+      timeLeftText.y = top + 118 * SALE_SCALE
     end
   end
 
@@ -583,6 +628,8 @@ function scene:show(event)
     if showingSaleInfo then
       return
     end
+    -- offline the sales and the promo corner are made locally
+    require("lua.modules.shopSales").refresh()
     if composer.database.promoSale then
       if composer.database.promoSale.b < 0 then
         return
@@ -591,9 +638,9 @@ function scene:show(event)
       if system.pathForFile(saleItemPath, system.ResourceDirectory) == nil then
         return
       end
-      saleItem = display.newImageRect(saleItemPath, 50, 32)
+      saleItem = display.newImageRect(saleItemPath, 75 * SALE_SCALE, 48 * SALE_SCALE)
       showingSaleInfo = true
-      saleBackground = display.newImageRect("images/gui/mainMenu/specialCorner.png", 80, 67)
+      saleBackground = display.newImageRect("images/gui/mainMenu/specialCorner.png", 110 * SALE_SCALE, 149 * SALE_SCALE)
       saleBackground.anchorX = 1
       saleBackground.anchorY = 0
       saleGroup:insert(saleBackground)
@@ -602,15 +649,15 @@ function scene:show(event)
       saleGroup:insert(saleItem)
       infoText = composer.newText({
         string = composer.localized.get("sale"),
-        size = 20,
+        size = 15,
         x = 0,
         y = 0,
         ax = 0.5
       })
       saleGroup:insert(infoText)
       timeLeftText = composer.newText({
-        string = getTimeLeftInText(composer.database.promoSale.b),
-        size = 14,
+        string = saleTimeText(composer.database.promoSale.b),
+        size = 12,
         x = 0,
         y = 0,
         ax = 0.5,
@@ -699,6 +746,15 @@ function scene:show(event)
     notificationPlugin.cancelAllNotifications()
   end
   checkForPromoItem()
+  if composer.config.offlineMode and composer.todayChallenges.shouldShow and composer.onboarding.isActive ~= true then
+    -- the original showed today's challenges once a session, from the fifth game on
+    local games = (require("lua.modules.racerProfiles").playerStats().games or 0)
+    if games >= 5 then
+      composer.todayChallenges.data, composer.todayChallenges.time = dailyChallenges.today()
+    else
+      composer.todayChallenges.shouldShow = false
+    end
+  end
   if composer.goToLobbyCustomPlay then
     composer.goToLobbyCustomPlay = false
     composer.gameHostData = {}
@@ -716,6 +772,9 @@ function scene:show(event)
     composer.showOverlay("lua.overlays.todaysChallenges", options)
   end
   leaguePopupTimer = timer.performWithDelay(600, showLeaguePopups)
+  if composer.config.offlineMode then
+    achievements.flushNotifications(checkForNewNotifications)
+  end
 end
 
 function scene:hide(event)

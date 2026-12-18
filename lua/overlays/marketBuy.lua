@@ -364,6 +364,14 @@ function scene:create(event)
   end
 
   local function completeLocalPurchase(currency, price)
+    -- achievement rewards cannot be bought, whatever screen opened this one
+    local storeItem = composer.storeConfig.getItem(item.key)
+    local outOfSeason = storeItem and storeItem.seasonal and composer.config.offlineMode
+      and not require("lua.modules.seasonalModule").isItemInSeason(item.key)
+    if item.achievementPrize or (storeItem and storeItem.achievementPrize) or outOfSeason then
+      composer.audio.play("no_powerup")
+      return
+    end
     if currency == "coins" then
       composer.database.decreaseMoney(price)
       moneyValue = composer.database.getMoney()
@@ -376,6 +384,9 @@ function scene:create(event)
       setLabelText(gemLabelRed, gemValue)
     end
     composer.database.addItem(item.key)
+    pcall(function()
+      require("lua.modules.dailyChallenges").add("purchases")
+    end)
     overlayEndedData = { localPurchase = true, i = item.key }
     composer.audio.play("buy_item")
     composer.hideOverlay()

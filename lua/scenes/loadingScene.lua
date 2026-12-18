@@ -3,7 +3,7 @@ local seasonal = require("lua.modules.seasonalModule")
 local assetLoader = require("lua.modules.assetLoader")
 local scene = composer.newScene()
 local updateLoadbar, cleanEnter
-local backgroundSnapshot, backgroundSource, logo, text1, loadBarBG, loadBarRect, loadBar, loadBarForground
+local backgroundSnapshot, backgroundSource, logo, logoReborn, text1, loadBarBG, loadBarRect, loadBar, loadBarForground
 local downloadText, layoutLoadingScene, resizeListener
 
 function scene:create(event)
@@ -16,6 +16,8 @@ function scene:create(event)
   backgroundSource = display.newImageRect(backgroundSnapshot.group, seasonal.blurredBackground(), 1920, 1080)
   logo = display.newImageRect("images/gui/common/logo.png", 224, 135)
   screenGroup:insert(logo)
+  logoReborn = display.newImageRect("images/gui/common/logoReborn.png", 92, 25)
+  screenGroup:insert(logoReborn)
   text1 = composer.newText({
     string = composer.localized.get("Welcome once again!"),
     x = 0,
@@ -58,6 +60,10 @@ function scene:create(event)
     if logo then
       logo.x = centerX
       logo.y = contentTop + contentHeight * 0.25
+      if logoReborn then
+        logoReborn.x = logo.x
+        logoReborn.y = logo.y + 135 * 0.5 + 25 * 0.5 - 11
+      end
     end
     if text1 then
       text1.x = centerX

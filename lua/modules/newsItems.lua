@@ -1,9 +1,30 @@
 -- news shown in the main menu's news feed, newest first
 return {
   {
+    id = 6,
+    tag = "Version 1.3.0: 18th of December, 2026",
+    title = "Fun Run 2 Reborn 1.3.0 is out!",
+    text = "Hey everyone, Aarav here. This update brings back the stuff that was missing from the original.\n\n"
+      .. "Changelog:\n\n"
+      .. "Achievements are back, and every one of them can be done offline. Most are easier now too.\n"
+      .. "Daily challenges are back: 3 new ones every day, plus challenge days that reward you for playing daily.\n"
+      .. "Join our Discord from Earn coins for 50 free coins.\n"
+      .. "Seasonal items can be bought again during their season: Christmas, Football, Valentine's, Easter and Halloween.\n"
+      .. "Daily shop sales: 4 items are 25 to 50% off every day.\n"
+      .. "The Hall of Fame shows your real rank instead of 50+.\n"
+      .. "Removed the Prizes button from Leagues, it's just Fame now.\n"
+      .. "Achievement rewards can only be earned, not bought or spun.\n"
+      .. "On PC, Daily Spin is now Achievements, and Hall of Fame moved into Leagues.\n"
+      .. "Reborn now shows under the logo on the menu and loading screen.\n"
+      .. "New clan button and a lighter menu background.\n"
+      .. "Fixed the achievements screen layout.\n"
+      .. "Fixed the daily challenges list not scrolling.\n\n"
+      .. "Happy holidays, and thanks for playing!"
+  },
+  {
     id = 5,
     tag = "Version 1.2.0: 15th of December, 2026",
-    title = "FR2: Reborn 1.2.0 is out!",
+    title = "Fun Run 2 Reborn 1.2.0 is out!",
     text = "Hey everyone, Aarav here, with a bunch of things you asked for.\n\n"
       .. "Changelog:\n\n"
       .. "Added free coin and gem packs: tap the coin counter in the shop.\n"
@@ -17,7 +38,7 @@ return {
   {
     id = 4,
     tag = "Version 1.1.2: 19th of October, 2026",
-    title = "FR2: Reborn 1.1.2 is out!",
+    title = "Fun Run 2 Reborn 1.1.2 is out!",
     text = "Hey everyone, Aarav here. This is an unexpected patch, but an important one, so please update.\n\n"
       .. "Changelog:\n\n"
       .. "Fixed bumps.\n"
@@ -27,7 +48,7 @@ return {
     {
     id = 3,
     tag = "Version 1.1.1: 13th of October, 2026",
-    title = "FR2: Reborn 1.1.1 is out!",
+    title = "Fun Run 2 Reborn 1.1.1 is out!",
     text = "Hey everyone, I'm Aarav, and here's a quick hotfix update for y'all. "
       .. "This is just a small hotfix.\n\n"
       .. "Changelog:\n\n"
@@ -41,11 +62,11 @@ return {
   {
     id = 2,
     tag = "Version 1.1.0: 6th of October, 2026",
-    title = "FR2: Reborn 1.1.0 is out!",
+    title = "Fun Run 2 Reborn 1.1.0 is out!",
     text = "What's up everyone, I'm Aarav, and here's a quick minor update for y'all. "
       .. "It fixes a lot of things and adds a lot of the cut stuff.\n\n"
       .. "This will probably be the last update, besides 1.1.1, which might get released. "
-      .. "Otherwise, that's it for FR2: Reborn. If you have any ideas, join our Discord at "
+      .. "Otherwise, that's it for Fun Run 2 Reborn. If you have any ideas, join our Discord at "
       .. "discord.gg/k8XM2k23kd and they might make it into the next update.\n\n"
       .. "Changelog:\n\n"
       .. "Major Performance Optimizations for both Mobile and PC.\n"
@@ -66,8 +87,8 @@ return {
   {
     id = 1,
     tag = "Version 1.0.0: 2nd of October, 2026",
-    title = "FR2: Reborn is out!",
-    text = "Fun Run 2 is back! This is the first public release of FR2: Reborn.\n\n"
+    title = "Fun Run 2 Reborn is out!",
+    text = "Fun Run 2 is back! This is the first public release of Fun Run 2 Reborn.\n\n"
       .. "Race the bots on every map, with all the power ups and traps you remember.\n\n"
       .. "Climb the weekly leagues: win races to earn league points and prizes.\n\n"
       .. "Spin the prize wheel once a day for coins, gems and mystery items.\n\n"

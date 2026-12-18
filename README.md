@@ -1,6 +1,6 @@
-# FR2 Reborn
+# Fun Run 2 Reborn
 
-FR2 Reborn is a fan made revival of Fun Run 2 for mobile and PC. The game runs offline and saves progress on the device. Friends on the same network can race each other over LAN.
+Fun Run 2 Reborn is a fan made revival of Fun Run 2 for mobile and PC. The game runs offline and saves progress on the device. Friends on the same network can race each other over LAN.
 
 <table>
   <tr>
@@ -55,7 +55,7 @@ Join our [Discord Server](https://discord.gg/k8XM2k23kd) for announcements, upda
 
 ## Assets and Attribution
 
-This is a fan made, non commercial project. The original game assets used here came from official Fun Run 2 APKs. Dirtybit owns the Fun Run 2 assets, characters, names, trademarks and other original game intellectual property. FR2 Reborn does not claim ownership of them. The MIT license in this repository does not cover those materials or any other third-party material.
+This is a fan made, non commercial project. The original game assets used here came from official Fun Run 2 APKs. Dirtybit owns the Fun Run 2 assets, characters, names, trademarks and other original game intellectual property. Fun Run 2 Reborn does not claim ownership of them. The MIT license in this repository does not cover those materials or any other third-party material.
 
 ## Legal Notice
 
@@ -63,4 +63,4 @@ This project is not affiliated with Dirtybit or the original Fun Run development
 
 ## License
 
-Original FR2 Reborn source code that the copyright holder is entitled to license is released under the MIT License. The license does not cover Fun Run 2 assets, decompiled or otherwise third-party material. See [LICENSE.](LICENSE)
+Original Fun Run 2 Reborn source code that the copyright holder is entitled to license is released under the MIT License. The license does not cover Fun Run 2 assets, decompiled or otherwise third-party material. See [LICENSE.](LICENSE)

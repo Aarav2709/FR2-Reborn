@@ -442,6 +442,7 @@ function M.join(offer)
   state.memberNews = nil
   state.clan = newClan(offer.name, offer.seed, offer.tier, offer.size, false)
   save(state)
+  require("lua.modules.achievements").add("clanJoined")
   return state.clan
 end
 
@@ -451,6 +452,7 @@ function M.create(name)
   local seed = league.stringSeed(name .. tostring(M.now()))
   state.clan = newClan(name, seed, M.WOOD, STARTING_RECRUITS, true)
   save(state)
+  require("lua.modules.achievements").add("clanJoined")
   return state.clan
 end
 

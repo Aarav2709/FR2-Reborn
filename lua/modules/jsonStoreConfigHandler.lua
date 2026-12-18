@@ -20,6 +20,11 @@ local function reloadConfigIfNil()
   end
 end
 
+function M.getConfig()
+  reloadConfigIfNil()
+  return configInput
+end
+
 local function getProductMap(item)
   reloadConfigIfNil()
   item = tonumber(item)
@@ -165,6 +170,15 @@ end
 
 local function addSeasonalInfo(item)
   local currentTime = system.getTimer() / 1000
+  if item and item.seasonal and composer.config.offlineMode then
+    -- offline the season windows come from the seasonal module
+    local active, left = require("lua.modules.seasonalModule").isItemInSeason(item.key)
+    item.seasonalActive = active or nil
+    if active then
+      item.saleTime = left
+    end
+    return
+  end
   if item and composer.database.seasonalItem then
     for key, value in pairs(composer.database.seasonalItem) do
       if type(value) == "table" and tonumber(value.i) == tonumber(item.key) then
